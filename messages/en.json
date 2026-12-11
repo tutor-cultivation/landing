@@ -1,4 +1,12 @@
 {
+  "ui": {
+    "mainNav": "Main",
+    "footerNav": "About and legal",
+    "languages": { "de": { "short": "DE", "name": "Deutsch" }, "en": { "short": "EN", "name": "English" } },
+    "pauseAnimation": "Pause the app preview",
+    "playAnimation": "Play the app preview",
+    "compareCriterion": "Criterion"
+  },
   "meta": {
     "title": "Gymi Mathe: daily math practice for the Zurich Gymi exam (ZAP)",
     "description": "Short daily lessons for the math part of the ZAP1 Gymiprüfung, built on all 20 past exams since 2007. Hints that ask, not tell. Free during the beta.",

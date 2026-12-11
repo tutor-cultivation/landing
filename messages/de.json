@@ -1,4 +1,12 @@
 {
+  "ui": {
+    "mainNav": "Hauptnavigation",
+    "footerNav": "Über uns und Rechtliches",
+    "languages": { "de": { "short": "DE", "name": "Deutsch" }, "en": { "short": "EN", "name": "English" } },
+    "pauseAnimation": "App-Vorschau anhalten",
+    "playAnimation": "App-Vorschau abspielen",
+    "compareCriterion": "Kriterium"
+  },
   "meta": {
     "title": "Gymi Mathe: täglich üben für die Gymiprüfung Mathe (ZAP)",
     "description": "Kurze tägliche Lektionen für den Mathe-Teil der ZAP1 Gymiprüfung, aufgebaut auf allen 20 Prüfungen seit 2007. Hinweise, die fragen statt vorsagen. Während der Beta kostenlos.",

@@ -2,9 +2,9 @@
 
 import { useRef } from "react"
 import {
-  AnimatePresence,
   motion,
   useInView,
+  useReducedMotion,
   type MotionProps,
   type UseInViewOptions,
   type Variants,
@@ -15,10 +15,6 @@ type MarginType = UseInViewOptions["margin"]
 interface BlurFadeProps extends MotionProps {
   children: React.ReactNode
   className?: string
-  variant?: {
-    hidden: { y: number }
-    visible: { y: number }
-  }
   duration?: number
   delay?: number
   offset?: number
@@ -28,67 +24,49 @@ interface BlurFadeProps extends MotionProps {
   blur?: string
 }
 
-const getFilter = (v: Variants[string]) =>
-  typeof v === "function" ? undefined : v.filter
-
+/**
+ * Magic UI blur-fade, adapted to the better-motion entrance values (opacity, 4px blur,
+ * 12px travel, 300ms ease-out). Under prefers-reduced-motion it is an opacity fade only.
+ * `data-blur-fade` lets the page's <noscript> style reveal content when JS is off.
+ */
 export function BlurFade({
   children,
   className,
-  variant,
-  duration = 0.4,
+  duration = 0.3,
   delay = 0,
-  offset = 6,
-  direction = "down",
+  offset = 12,
+  direction = "up",
   inView = false,
-  inViewMargin = "-50px",
-  blur = "6px",
+  inViewMargin = "0px 0px -10% 0px",
+  blur = "4px",
   ...props
 }: BlurFadeProps) {
   const ref = useRef(null)
+  const reduce = useReducedMotion()
   const inViewResult = useInView(ref, { once: true, margin: inViewMargin })
   const isInView = !inView || inViewResult
-  const defaultVariants: Variants = {
-    hidden: {
-      [direction === "left" || direction === "right" ? "x" : "y"]:
-        direction === "right" || direction === "down" ? -offset : offset,
-      opacity: 0,
-      filter: `blur(${blur})`,
-    },
-    visible: {
-      [direction === "left" || direction === "right" ? "x" : "y"]: 0,
-      opacity: 1,
-      filter: `blur(0px)`,
-    },
-  }
-  const combinedVariants = variant ?? defaultVariants
+  const axis = direction === "left" || direction === "right" ? "x" : "y"
+  const from = direction === "right" || direction === "down" ? -offset : offset
 
-  const hiddenFilter = getFilter(combinedVariants.hidden)
-  const visibleFilter = getFilter(combinedVariants.visible)
-
-  const shouldTransitionFilter =
-    hiddenFilter != null &&
-    visibleFilter != null &&
-    hiddenFilter !== visibleFilter
+  const variants: Variants = reduce
+    ? { hidden: { opacity: 0 }, visible: { opacity: 1 } }
+    : {
+        hidden: { [axis]: from, opacity: 0, filter: `blur(${blur})` },
+        visible: { [axis]: 0, opacity: 1, filter: "blur(0px)" },
+      }
 
   return (
-    <AnimatePresence>
-      <motion.div
-        ref={ref}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-        exit="hidden"
-        variants={combinedVariants}
-        transition={{
-          delay: 0.04 + delay,
-          duration,
-          ease: "easeOut",
-          ...(shouldTransitionFilter ? { filter: { duration } } : {}),
-        }}
-        className={className}
-        {...props}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+    <motion.div
+      ref={ref}
+      data-blur-fade=""
+      initial="hidden"
+      animate={isInView ? "visible" : "hidden"}
+      variants={variants}
+      transition={{ delay, duration, ease: "easeOut" }}
+      className={className}
+      {...props}
+    >
+      {children}
+    </motion.div>
   )
 }
