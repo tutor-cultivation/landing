@@ -163,7 +163,7 @@
       ]
     },
     "changelog": {
-      "metaTitle": "Was ist neu",
+      "metaTitle": "Neu in der Mathe-App für die Gymiprüfung",
       "metaDescription": "Was es Neues gibt bei Gymi Mathe, der Mathe-App für die Gymiprüfung im Kanton Zürich (ZAP1): jeder Meilenstein mit Datum.",
       "eyebrow": "Changelog",
       "title": "Was ist neu bei Gymi Mathe",
@@ -209,7 +209,7 @@
     },
     "datenschutz": {
       "metaTitle": "Datenschutzerklärung",
-      "metaDescription": "Wie Gymi Mathe auf dieser Website mit Ihren Daten umgeht: E-Mail für die Warteliste, Hosting, Statistik ohne Cookies und Ihre Rechte nach dem Datenschutzgesetz (nDSG).",
+      "metaDescription": "Wie Gymi Mathe mit Ihren Daten umgeht: E-Mail für die Warteliste, Hosting, Statistik ohne Cookies und Ihre Rechte nach dem Datenschutzgesetz.",
       "title": "Datenschutzerklärung",
       "draftNote": "Diese Seite ist ein Entwurf. Die Felder mit «Noch ausfüllen» fehlen noch, und der Text wird vor dem Start noch geprüft.",
       "sections": [

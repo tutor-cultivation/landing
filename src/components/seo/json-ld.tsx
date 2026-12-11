@@ -48,7 +48,7 @@ export function buildJsonLd(locale: Locale) {
       },
       {
         "@type": "MobileApplication",
-        "@id": `${root}#app`,
+        "@id": `${home}#app`,
         name: site.name,
         description: t.meta.description,
         url: home,
