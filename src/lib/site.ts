@@ -1,7 +1,17 @@
+function siteUrl() {
+  const url = process.env.NEXT_PUBLIC_SITE_URL;
+  if (url) return url.replace(/\/$/, "");
+  if (process.env.NODE_ENV === "production" && process.env.ALLOW_LOCALHOST_SITE_URL !== "1") {
+    throw new Error("NEXT_PUBLIC_SITE_URL is not set. Set it to the public domain (or ALLOW_LOCALHOST_SITE_URL=1 for a local build).");
+  }
+  return "http://localhost:3000";
+}
+
 export const site = {
   name: "Gymi Mathe",
-  // TODO(founder): real domain once bought.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // TODO(founder): set NEXT_PUBLIC_SITE_URL to the real domain. A production build without it fails,
+  // so canonicals, hreflang, sitemap and llms.txt never point at localhost.
+  url: siteUrl(),
   founder: {
     name: "Thösam Norlha-Tsang",
     role: "MSc Computer Science, ETH Zurich",

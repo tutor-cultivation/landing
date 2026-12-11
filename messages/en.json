@@ -8,13 +8,13 @@
     "compareCriterion": "Criterion"
   },
   "meta": {
-    "title": "Gymi Mathe: daily math practice for the Zurich Gymi exam (ZAP)",
-    "description": "Short daily lessons for the math part of the ZAP1 Gymiprüfung, built on all 20 past exams since 2007. Hints that ask, not tell. Free during the beta.",
-    "ogAlt": "Gymi Mathe: math prep for the Zurich Gymi exam"
+    "title": "Gymi Mathe: math practice for the Zurich Gymiprüfung (ZAP)",
+    "description": "Prepare for the math part of the Zurich Gymiprüfung (ZAP1) in short daily lessons built on all 20 past exams since 2007. Free during the beta.",
+    "ogAlt": "Gymi Mathe: math prep app for the Zurich Gymi exam (ZAP1)"
   },
   "nav": {
     "how": "How it works",
-    "why": "Why it works",
+    "why": "The research",
     "faq": "FAQ",
     "cta": "Join the waitlist",
     "skip": "Skip to content",
@@ -22,21 +22,21 @@
     "home": "Gymi Mathe home"
   },
   "hero": {
-    "eyebrow": "For the Zurich Gymi exam (ZAP1) · 6th grade math",
-    "titleStart": "Gymi math prep your child will",
-    "titleMark": "actually open.",
-    "rotatePrefix": "Ten calm minutes a day for",
-    "rotateWords": ["fractions.", "word problems.", "speed and time.", "geometry.", "the whole ZAP."],
-    "lead": "Built on every ZAP1 math exam since 2007, with hints that ask instead of tell.",
-    "noteTask": "an exam-style task ↘",
-    "noteSteps": "↑ explains every step",
+    "eyebrow": "Math app for the Zurich Gymi exam (ZAP1)",
+    "titleStart": "Ten minutes of Gymi math a day,",
+    "titleMark": "built from 20 years of ZAP.",
+    "rotatePrefix": "Today's lesson:",
+    "rotateWords": ["fractions.", "speed and distance.", "cube nets.", "word problems.", "working backwards."],
+    "lead": "Short lessons on the iPhone that your child can do alone, with instant feedback and up to three hints that never give away the answer.",
+    "noteTask": "a ZAP-style task ↘",
+    "noteSteps": "↑ explains each step",
     "phoneLabel": "App preview: an exam-style fraction question, answered correctly, with a step-by-step explanation.",
     "phone": {
       "topic": "Fractions · exam style",
       "question": "What is ¾ of 2 h 40 min, in minutes?",
       "options": ["100 min", "120 min", "140 min"],
       "correctIndex": 1,
-      "correct": "Correct!",
+      "correct": "Correct",
       "explanation": "2 h 40 min = 160 min. 160 : 4 = 40, and 40 · 3 = 120.",
       "why": "Why?",
       "continue": "Continue"
@@ -46,56 +46,56 @@
     "label": "Parent email",
     "submit": "Join the waitlist",
     "submitting": "Joining…",
-    "hint": "Free during the beta. One email when it opens, no spam.",
-    "success": "You're on the list. We'll email you when the app opens.",
-    "already": "This email is already on the list. We'll be in touch.",
-    "invalid": "Please enter a valid email address.",
-    "error": "That didn't work. Please try again in a moment.",
-    "privacy": "We only use your email to tell you when the app opens. Privacy policy",
+    "hint": "Free during the beta. We only email you when your access is ready.",
+    "success": "You're on the list. We'll email you when your access is ready.",
+    "already": "This email is already on the list. We'll be in touch when your access is ready.",
+    "invalid": "Please check the email address, for example name@example.ch.",
+    "error": "Your email wasn't saved. Check your connection and try again.",
+    "privacy": "Your email is only used for the waitlist. Privacy policy",
     "honeypot": "Leave this field empty"
   },
   "proof": {
-    "label": "Covers every topic of the ZAP1 math exam",
-    "topics": ["Fractions", "Speed and time", "Proportions", "Units and measures", "Area and perimeter", "Cube nets", "Mental arithmetic", "Word problems", "Loci and constructions", "Data and averages", "Number puzzles", "Working backwards"],
-    "eth": "Founded by an ETH Zurich computer science student"
+    "label": "Topics from the ZAP1 math exam",
+    "topics": ["Fractions", "Speed and distance", "Proportions", "Units and measures", "Area and perimeter", "Cube nets", "Smart calculation", "Word problems", "Constructions and loci", "Averages", "Digit puzzles", "Working backwards"],
+    "eth": "Founded by Thösam Norlha-Tsang, MSc Computer Science, ETH Zurich"
   },
   "how": {
     "eyebrow": "How it works",
-    "title": "A little every day beats cramming in February",
-    "lead": "Your child follows one path through all of ZAP1 math. Each day is short, and no time goes to topics they already know.",
+    "title": "Every lesson ends at exam level",
+    "lead": "A lesson takes about ten minutes. Hints and explanations are built in, so your child can work through it alone.",
     "steps": [
-      { "title": "One short lesson a day", "body": "About ten minutes. One task per screen, instant feedback, and a clear end." },
-      { "title": "Stuck? Gymi asks a question", "body": "Hints come one at a time and point to the next step, like a good tutor. The answer comes last." },
-      { "title": "Practise like it's exam day", "body": "Timed mock exams in the ZAP format, with a countdown to the exam date." }
+      { "title": "A puzzle, then an example", "body": "The lesson opens with a short puzzle to think about, then walks through a worked example step by step." },
+      { "title": "Practice in many formats", "body": "Your child works with tiles, number lines, bar models and cubes, so the same idea shows up in different forms." },
+      { "title": "A ZAP task to finish", "body": "The last task, the Knacknuss (\"tough nut\"), is in ZAP style and at exam level, with fresh numbers." }
     ]
   },
   "features": {
     "eyebrow": "What's inside",
-    "title": "Made for the ZAP, not for a US curriculum",
-    "exam": { "title": "Every task type since 2007", "body": "All 25 recurring task types from the last 20 ZAP1 exams, rebuilt as exercises with fresh numbers.", "samples": ["Trees along a road, one every 8 m…", "⅗ of the pretzels, then 3⁄7 of the rest…"], "sampleLabels": ["Fence posts", "Fractions of the rest"] },
-    "hints": { "title": "Hints, then \"Why?\"", "body": "After every answer, your child can ask why.", "bubble": "What do you get if you split 160 minutes into 4 equal parts?" },
-    "mistakes": { "title": "Mistakes come back", "body": "Wrong answers return a few days later until they stick.", "badge": "3 of 4 fixed today" },
-    "path": { "title": "One path through all of ZAP1", "body": "From fractions to cube nets, in an order that builds up." },
-    "free": { "title": "Free. No ads.", "body": "No gems, no hearts that block practice, no ads.", "price": "CHF 0" }
+    "title": "Only ZAP1 math, mapped task by task",
+    "exam": { "title": "The task types the ZAP repeats", "body": "The 20 exams since 2007 draw on 25 task types, and 24 of them come up more than once. The lesson plan follows them, most-tested first, with fresh numbers.", "samples": ["Lamps along a 120 m path, one every 15 m…", "⅖ of the marbles, then ¼ of the rest…"], "sampleLabels": ["Fence posts", "Fraction of the rest"] },
+    "hints": { "title": "Hints, then \"Why?\"", "body": "Each hint shows the next step, so your child gets unstuck without you having to explain. After every answer, \"Why?\" walks through the solution.", "bubble": "What do you get if you split 160 minutes into 4 equal parts?" },
+    "mistakes": { "title": "Missed tasks come back", "body": "A missed task returns at the end of the lesson, and older topics come back on a plan that runs up to exam day.", "badge": "3 of 4 now solved" },
+    "path": { "title": "One path through ZAP1 math", "body": "The path is planned across all of ZAP1 math, from smart calculation to cube nets, and grows unit by unit during the beta." },
+    "free": { "title": "Free, without ads", "body": "Everything in the app is free during the beta, and your child can practise as often as they like.", "price": "CHF 0" }
   },
   "stats": {
     "eyebrow": "Built on the real exam",
     "title": "We studied every ZAP1 math exam since 2007",
-    "lead": "So your child practises what actually comes up.",
+    "lead": "Speed and distance problems came up in 18 of the 20 exams, so the lesson plan puts task types like that first.",
     "exams": "past exams analysed",
     "tasks": "exam tasks broken down",
     "skills": "skills mapped",
-    "taskTypes": "recurring task types"
+    "taskTypes": "task types in the exam"
   },
   "why": {
-    "eyebrow": "Why it works",
-    "title": "Grounded in how children learn",
-    "lead": "Every design choice comes from learning research, not from what keeps kids scrolling.",
+    "eyebrow": "The research",
+    "title": "What learning research recommends",
+    "lead": "Four of its findings shape every lesson.",
     "items": [
-      { "title": "Recall, not rereading", "body": "Solving a task makes it stick better than reading a solution." },
-      { "title": "Spaced repetition", "body": "Topics come back just before they fade, timed to the exam date." },
-      { "title": "Support that fades", "body": "Worked examples first, then less help, until your child solves it alone." },
-      { "title": "Questions, not answers", "body": "Socratic hints make your child think through the next step." }
+      { "title": "Solving beats rereading", "body": "Your child answers every task. Recalling a method makes it stick better than reading the solution again." },
+      { "title": "Spaced review", "body": "Old topics come back on a schedule planned back from exam day, so October's fractions are still there in March." },
+      { "title": "Help that fades", "body": "A worked example first, then a little less help each time, until your child solves the task alone." },
+      { "title": "Kind feedback", "body": "A miss shows \"Not quite\" in grey, never in red, and the next try comes with fresh numbers." }
     ]
   },
   "testimonials": {
@@ -104,14 +104,14 @@
   },
   "compare": {
     "eyebrow": "Compare",
-    "title": "Daily practice, without the tutoring bill",
-    "columns": ["Gymi Mathe", "Private tutoring", "Book of past exams"],
+    "title": "Daily practice without the tutoring bill",
+    "columns": ["Gymi Mathe", "Private tutoring", "Past exam papers"],
     "rows": [
-      { "label": "Cost", "values": ["Free during the beta", "CHF 80–120 per hour", "About CHF 30"] },
-      { "label": "Practice every day", "values": ["yes", "Once a week", "yes"] },
+      { "label": "Cost", "values": ["Free during the beta", "CHF 80–120 per hour", "Free"] },
+      { "label": "When", "values": ["Any day, about 10 min", "Set appointments", "Any day"] },
       { "label": "Instant feedback", "values": ["yes", "yes", "Answer key only"] },
       { "label": "Hints, step by step", "values": ["yes", "yes", "no"] },
-      { "label": "Focuses on weak topics", "values": ["yes", "yes", "no"] }
+      { "label": "Missed tasks come back for review", "values": ["yes", "Depends on the tutor", "no"] }
     ],
     "yes": "Yes",
     "no": "No"
@@ -120,29 +120,198 @@
     "eyebrow": "FAQ",
     "title": "Questions parents ask",
     "items": [
-      { "q": "Which exam does Gymi Mathe prepare for?", "a": "The math part of the ZAP1, the central entrance exam for the Langzeitgymnasium in the canton of Zurich, taken in 6th grade." },
-      { "q": "What does it cost?", "a": "Nothing. Gymi Mathe is free during the beta, with no ads and no in-app purchases." },
-      { "q": "When can my child start?", "a": "We are testing with a small group of families now. Join the waitlist and we will email you when the app opens to more families." },
-      { "q": "Does it replace a tutor or a prep course?", "a": "It gives your child daily practice with feedback between lessons. Some families use it on its own, others alongside a course." },
-      { "q": "Which devices does it run on?", "a": "iPhone and iPad first. Android follows." },
-      { "q": "What happens to my child's data?", "a": "We store only what the app needs to adapt the practice. No ads, and we never sell data." }
+      { "q": "Which exam does Gymi Mathe prepare for?", "a": "Gymi Mathe prepares for the math part of the ZAP1, the central entrance exam for the Langzeitgymnasium in the canton of Zurich. Children take it in 6th grade. The math part has 9 tasks in 60 minutes, and the next exam is on 8 March 2027." },
+      { "q": "What does it cost?", "a": "Gymi Mathe is free during the beta. There are no ads and no in-app purchases." },
+      { "q": "When can my child start?", "a": "Your child can start when we open the app to more families, and families on the waitlist get access first. Right now the app is in a closed test." },
+      { "q": "Does it replace a tutor or a prep course?", "a": "Gymi Mathe is daily practice, so it can stand on its own or sit alongside a course or tutor. Your child practises about ten minutes a day with instant feedback, including the days without a lesson." },
+      { "q": "Which devices does it run on?", "a": "Gymi Mathe runs on iPhone. There is no Android version yet." },
+      { "q": "What happens to my child's data?", "a": "We never sell your child's data and show no ads. The lessons use no live AI." }
     ]
   },
   "founder": {
     "eyebrow": "Who builds this",
-    "quote": "I tutored more than 20 students in math and science over eight years. What helped most was never the answer. It was the right question at the right moment, and the patience to let them find the next step themselves. Gymi Mathe puts that into an app, so every child preparing for the Gymi can have it, every day.",
+    "quote": "For over eight years I tutored more than 20 students in math, physics and science, starting with my own classmates. I watched them gain confidence, clarity and curiosity. I care about education and about the success of the people I help, and I want Gymi Mathe to give children preparing for the Gymi the same patient support.",
     "name": "Thösam Norlha-Tsang",
     "role": "Founder · MSc Computer Science, ETH Zurich"
   },
   "final": {
-    "note": "almost ready!",
-    "title": "Be the first to try Gymi Mathe",
-    "lead": "We're opening to more families before the ZAP in March 2027."
+    "note": "in testing now",
+    "title": "Be one of the first families to try it",
+    "lead": "Gymi Mathe is in a closed test right now. Families on the waitlist get access first."
   },
   "footer": {
     "rights": "© 2026 Gymi Mathe · Zurich",
     "changelog": "Changelog",
     "imprint": "Imprint",
     "privacy": "Privacy"
+  },
+  "pages": {
+    "common": {
+      "home": "Gymi Mathe home",
+      "backHome": "Back to the home page",
+      "languageLabel": "Language",
+      "languages": {
+        "de": "Deutsch",
+        "en": "English"
+      },
+      "draft": "Draft",
+      "todo": "To fill in",
+      "footerNav": "Footer",
+      "llms": "llms.txt"
+    },
+    "og": {
+      "eyebrow": "Zurich Gymi exam · ZAP1 · 6th grade",
+      "titleStart": "Daily math practice for the",
+      "titleMark": "Gymi exam",
+      "note": "ten calm minutes a day",
+      "facts": [
+        "20 past exams",
+        "179 tasks",
+        "205 skills"
+      ]
+    },
+    "changelog": {
+      "metaTitle": "What's new in the Gymi exam math app",
+      "metaDescription": "What's new in Gymi Mathe, the math prep app for the Zurich Gymi exam (ZAP1): every milestone with its date.",
+      "eyebrow": "Changelog",
+      "title": "What's new in Gymi Mathe",
+      "lead": "Each step on the way to the app, with its date. We add an entry when something real is done."
+    },
+    "impressum": {
+      "metaTitle": "Imprint",
+      "metaDescription": "Imprint of Gymi Mathe: who is responsible for this website and how to reach us.",
+      "title": "Imprint",
+      "draftNote": "This page is a draft. The fields marked \"To fill in\" are still missing.",
+      "sections": [
+        {
+          "title": "Responsible for this website",
+          "lines": [
+            {
+              "text": "Full name of the responsible person",
+              "todo": true
+            },
+            {
+              "text": "Postal address (street, postcode, town)",
+              "todo": true
+            }
+          ]
+        },
+        {
+          "title": "Contact",
+          "lines": [
+            {
+              "text": "Contact email address",
+              "todo": true
+            }
+          ]
+        },
+        {
+          "title": "About Gymi Mathe",
+          "lines": [
+            {
+              "text": "Gymi Mathe is built by students of ETH Zurich. It is not an official service of ETH Zurich or of the Zurich education department (Bildungsdirektion)."
+            }
+          ]
+        }
+      ]
+    },
+    "datenschutz": {
+      "metaTitle": "Privacy policy",
+      "metaDescription": "How Gymi Mathe handles your data on this website: the waitlist email, hosting, cookieless analytics and your rights under the Swiss data protection act.",
+      "title": "Privacy policy",
+      "draftNote": "This page is a draft. The fields marked \"To fill in\" are still missing, and the text needs a final review before launch.",
+      "sections": [
+        {
+          "title": "Who is responsible",
+          "lines": [
+            {
+              "text": "Full name of the responsible person",
+              "todo": true
+            },
+            {
+              "text": "Postal address (street, postcode, town)",
+              "todo": true
+            },
+            {
+              "text": "Contact email address for privacy requests",
+              "todo": true
+            }
+          ]
+        },
+        {
+          "title": "The waitlist",
+          "lines": [
+            {
+              "text": "When you join the waitlist, we store your email address and the time you signed up."
+            },
+            {
+              "text": "Confirm the full list of stored fields once the waitlist table is final.",
+              "todo": true
+            },
+            {
+              "text": "We use your email for one thing: to tell you when the app opens to more families. We don't share it, sell it or use it for ads."
+            },
+            {
+              "text": "We delete your address when you ask us to, or once we no longer need it for this purpose."
+            },
+            {
+              "text": "Exact retention period",
+              "todo": true
+            }
+          ]
+        },
+        {
+          "title": "Where the data is stored",
+          "lines": [
+            {
+              "text": "Waitlist entries are stored with Supabase (Supabase Inc.), which processes them on our behalf."
+            },
+            {
+              "text": "Supabase data region and the safeguards for transfers abroad",
+              "todo": true
+            }
+          ]
+        },
+        {
+          "title": "Hosting",
+          "lines": [
+            {
+              "text": "This website is hosted by Vercel (Vercel Inc.). To deliver the pages and keep them secure, Vercel processes technical data such as your IP address and browser type in server logs."
+            },
+            {
+              "text": "Vercel region, log retention and the safeguards for transfers abroad",
+              "todo": true
+            }
+          ]
+        },
+        {
+          "title": "Analytics without cookies",
+          "lines": [
+            {
+              "text": "We count page visits with Vercel Web Analytics. It sets no cookies, does not follow you across websites and only shows us totals."
+            }
+          ]
+        },
+        {
+          "title": "Children",
+          "lines": [
+            {
+              "text": "This website is for parents. We don't ask for any data about children here."
+            }
+          ]
+        },
+        {
+          "title": "Your rights",
+          "lines": [
+            {
+              "text": "Under the Swiss Federal Act on Data Protection (nFADP) you can ask what data we hold about you, have it corrected or deleted, and receive a copy. Write to the contact address above."
+            },
+            {
+              "text": "You can also complain to the Federal Data Protection and Information Commissioner (FDPIC)."
+            }
+          ]
+        }
+      ]
+    }
   }
 }
