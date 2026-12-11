@@ -1,4 +1,13 @@
 {
+  "ui": {
+    "mainNav": "Main",
+    "footerNav": "About and legal",
+    "languages": { "de": { "short": "DE", "name": "Deutsch" }, "en": { "short": "EN", "name": "English" } },
+    "pauseAnimation": "Pause animations",
+    "playAnimation": "Play animations",
+    "compareCriterion": "Criterion",
+    "llmsTxt": "llms.txt"
+  },
   "meta": {
     "title": "Gymi Mathe: math practice for the Zurich Gymiprüfung (ZAP)",
     "description": "Prepare for the math part of the Zurich Gymiprüfung (ZAP1) in short daily lessons built on all 20 past exams since 2007. Free during the beta.",

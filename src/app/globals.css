@@ -140,3 +140,63 @@
   background-size: 22px 22px;
   background-position: -1px -1px;
 }
+
+/*
+ * Landing page additions (sections task). Tokens the sections need on top of the shared set.
+ */
+@theme {
+  --text-display: clamp(2.25rem, 1.4rem + 2.9vw, 4rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 900;
+  --text-title: clamp(1.875rem, 1.35rem + 2.1vw, 2.875rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 900;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.55;
+  --text-hand: 1.625rem;
+  --text-hand--line-height: 1;
+  --text-hand-sm: 1.375rem;
+  --text-hand-sm--line-height: 1.25;
+  --text-ui: 0.9375rem;
+  --text-ui--line-height: 1.4;
+  --text-stat: clamp(2.5rem, 1.8rem + 2.6vw, 3.75rem);
+  --text-stat--line-height: 1;
+  --text-stat--letter-spacing: -0.02em;
+  --text-stat--font-weight: 900;
+
+  --tracking-label: 0.06em;
+  --tracking-heading: -0.01em;
+  --tracking-display: -0.02em;
+
+  --radius-control: 0.875rem;
+  --radius-box: 1.5rem;
+
+  --shadow-lip-sm: 0 3px 0 var(--color-line);
+  --shadow-lip-correct: 0 3px 0 var(--color-correct-lip);
+  --shadow-lip-strong: 0 4px 0 var(--color-ink);
+  --shadow-node: 0 4px 0 color-mix(in oklab, var(--color-ink) 22%, transparent);
+  --drop-shadow-phone: 0 24px 40px color-mix(in oklab, var(--color-ink) 24%, transparent);
+
+  --animate-fade-down: fade-down 0.3s cubic-bezier(0.2, 0, 0, 1);
+
+  @keyframes fade-down {
+    from { opacity: 0; transform: translateY(-6px); }
+  }
+}
+
+@layer base {
+  html {
+    /* Sticky nav (h-16) plus breathing room, so anchors and focused fields never land under it. */
+    scroll-padding-top: 5rem;
+  }
+  /* Swiss typography: guillemets for <q>, blockquote quotes, etc. */
+  :lang(de-CH) {
+    quotes: "«" "»" "‹" "›";
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
