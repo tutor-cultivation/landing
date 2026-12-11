@@ -14,7 +14,7 @@ export function serializeJsonLd(data: unknown): string {
 /**
  * Structured data for the home page: Organization, WebSite, MobileApplication and FAQPage.
  * The FAQ is built from the same `faq.items` the page renders, so markup and visible text match.
- * No ratings, reviews or offers: there are none yet.
+ * No ratings or reviews: there are none yet. The offer is the monthly price from site.ts.
  */
 export function buildJsonLd(locale: Locale) {
   const t = messages[locale];
@@ -54,6 +54,18 @@ export function buildJsonLd(locale: Locale) {
         url: home,
         operatingSystem: "iOS",
         applicationCategory: "EducationalApplication",
+        offers: {
+          "@type": "Offer",
+          price: site.price.amount.toFixed(2),
+          priceCurrency: site.price.currency,
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: site.price.amount,
+            priceCurrency: site.price.currency,
+            billingDuration: "P1M",
+            unitCode: "MON",
+          },
+        },
         inLanguage: locales.map((l) => htmlLang[l]),
         publisher: { "@id": orgId },
       },

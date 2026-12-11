@@ -1,6 +1,6 @@
 # Product Marketing Context
 
-**Document version:** v1
+**Document version:** v2
 **Last updated:** 2026-12-11
 
 *Auto-drafted from the mobile repo (`competitors/`, `research/`, `docs/roadmap/`, `docs/superpowers/specs/2026-12-11-roadmap-design.md`, `docs/design/visual-direction.md`). Every "TODO (founder)" is a gap: do not fill it with invented facts.*
@@ -10,7 +10,7 @@
 **What it does:** Short lessons, one exercise per screen, built from all 20 past ZAP1 math exams (2007–2026). Each lesson mixes formats (tiles, number lines, bar models, cubes), gives instant feedback with a "Warum?" explanation and 3 hints that never give away the answer, and brings old topics back so the child remembers them on exam day. Timed Probe-ZAP mock exams in the real 60-minute format come later.
 **Product category:** Gymiprüfung / ZAP-Vorbereitung (exam prep), math learning app. Parents search for "Gymiprüfung Vorbereitung", "ZAP Vorbereitung", "Gymi Mathe".
 **Product type:** Native mobile app. iOS first. Today in TestFlight only, not in the App Store yet.
-**Business model:** Free for a long time. No paywall, no ads, no in-app purchases on the current roadmap. TODO (founder): the public line on "how is this free?" and what may come later.
+**Business model:** Subscription: CHF 20 a month after a 7-day free trial (founder decision 2026-12-11). No ads, no in-app purchases beyond the subscription. Platforms: iPhone now; iPad and web coming soon; no Android yet.
 
 ## Target Audience
 **Target companies:** None (consumer). Families in the canton of Zurich with a child in 5th or 6th grade who will sit ZAP1 for the Langzeitgymnasium. Exam day: 8 March 2027.
@@ -29,7 +29,7 @@
 ## Personas
 | Persona | Cares about | Challenge | Value we promise |
 |---------|-------------|-----------|------------------|
-| Parent (decides, would pay later) | Fit with the real ZAP, child's stress level, cost, data safety, screen time that is worth it | Courses cost CHF 1,195–3,000, tutors CHF 80–120/h; hard to judge which app is serious | Practice built from every past ZAP1 math task, free, no ads, no dark patterns. TODO (founder): verbatim parent wording |
+| Parent (decides, would pay later) | Fit with the real ZAP, child's stress level, cost, data safety, screen time that is worth it | Courses cost CHF 1,195–3,000, tutors CHF 80–120/h; hard to judge which app is serious | Practice built from every past ZAP1 math task for CHF 20 a month (7 days free), no ads, no dark patterns. TODO (founder): verbatim parent wording |
 | Child 11–12 (user) | Not boring, not babyish, feeling of progress, not feeling stupid | School lessons don't cover the exam; practice sheets are dull | Short lessons with things to touch and solve, kind feedback ("Nicht ganz", never red), visible progress |
 | Adult retaker / learner | Clear, grown-up design; refresh math basics | Most prep apps look like kids' games | Same app with no cartoon look, works at any age. TODO (founder): who exactly is this person, and do we market to them at all now? |
 
@@ -56,7 +56,7 @@
 **Key differentiators:**
 - Only ZAP1 math, mapped in full: 179 past tasks broken into 205 small skills, most-tested types first.
 - Native phone app with game-like lessons (many formats, things to touch), not a web portal or worksheet.
-- Free, with no ads, gems, energy limits or paid extras.
+- One price (CHF 20 a month, 7 days free), with no ads, gems, energy limits or paid extras.
 - German by default, full English toggle, with the German exam word on tap.
 - Later: a Socratic AI tutor that asks questions after a mistake and never gives the answer, off by default. Built on the founder's ETH master thesis.
 **How we do it differently:** Each lesson moves from a puzzle to a worked example, to practice in at least 4 formats, to a real ZAP-style task. Retries use fresh numbers. Old topics come back on a schedule planned back from exam day.
@@ -66,10 +66,10 @@
 ## Objections
 | Objection | Response |
 |-----------|----------|
-| "Free? What's the catch?" | No ads, no data selling, no paid extras. TODO (founder): honest answer on how it is funded and what may cost money later. |
+| "CHF 20 a month for an app?" | One tutoring hour costs CHF 80–120; a season course CHF 1,195–3,000. Try 7 days free, no ads, no extras, cancel any time (TODO founder: confirm cancellation terms). |
 | "Is it really aligned with the ZAP?" | Built from all 20 past ZAP1 math exams (2007–2026), 179 tasks, 205 skills. TODO (founder): may we say "echte ZAP-Aufgaben" publicly before the Bildungsdirektion licence? |
 | "AI with my 12-year-old?" | No live AI in lessons today. The planned tutor is off by default, needs parent consent, never gives answers, and its numbers are checked by code. |
-| "Why not GoGymi, which my child's school uses?" | Use both if you like. Gymi Mathe is the 10-minute daily habit on the phone, math only, free. |
+| "Why not GoGymi, which my child's school uses?" | Use both if you like. Gymi Mathe is the 10-minute daily habit on the phone, math only, CHF 20 a month after 7 free days. |
 | "Another app = more screen time / more pressure." | Short sessions, no guilt streaks, no countdown in red, notifications off by default. |
 | "It's not in the App Store." | Correct: TestFlight with test families first. The waitlist gets access first. TODO (founder): public release date wording. |
 
@@ -77,9 +77,9 @@
 
 ## Switching Dynamics
 **Push:** Course prices, fixed course times, dull worksheets, a child who won't practise alone, apps that are not about the ZAP.
-**Pull:** Free, ZAP-specific, phone-first, short lessons the child likes, built by ETH learning-science people.
+**Pull:** Affordable (CHF 20 a month, 7 days free), ZAP-specific, phone-first, short lessons the child likes, built by ETH learning-science people.
 **Habit:** "We already booked a course", the school's GoGymi licence, printed past papers, a known tutor.
-**Anxiety:** Is a free app serious? Is the content correct? Is my child's data safe? Will it replace real practice on paper (the exam is on paper)?
+**Anxiety:** Is an app worth CHF 20 a month? Is the content correct? Is my child's data safe? Will it replace real practice on paper (the exam is on paper)?
 
 ## Customer Language
 **How they describe the problem:**
@@ -88,7 +88,7 @@
 - TODO (founder): none yet; collect from TestFlight families.
 **Words to use:** Gymiprüfung, ZAP, ZAP1, Langzeitgymnasium (also Langgymnasium), Aufnahmeprüfung, Gymi-Vorbereitung, üben, Lektion, Probe-ZAP, "5 Minuten am Tag", Matheteil.
 **Words to avoid:** "falsch" in product copy (use "Nicht ganz" / "Noch nicht"); fear lines like "Nur noch 88 Tage!" or "Wenn du die ZAP nicht schaffst…" (research: threat messages lower motivation); "garantiert bestehen" (we have no proof); "KI beantwortet alles" (our AI never gives answers); "Kinder-App", mascots, "Super!!! 🎉" (not babyish); "ß" (Swiss).
-**Swiss German wording:** Write Swiss Standard German: "ss", never "ß" (Spass, gross, Strasse); amounts as "Fr. 12.50" or "CHF 12.50". Terms parents use, all seen in the research sources: Gymiprüfung, ZAP, Langzeitgymnasium / Langgymnasium, Aufnahmeprüfung, Nachhilfe, Vorbereitungskurs / Gymi-Vorbereitungskurs. Children are addressed with "du". TODO (founder): "du" or "Sie" for parents on the website; the co-founder should proofread all German.
+**Swiss German wording:** Write Swiss Standard German: "ss", never "ß" (Spass, gross, Strasse); amounts as "Fr. 12.50" or "CHF 12.50". Terms parents use, all seen in the research sources: Gymiprüfung, ZAP, Langzeitgymnasium / Langgymnasium, Aufnahmeprüfung, Nachhilfe, Vorbereitungskurs / Gymi-Vorbereitungskurs. Children are addressed with "du". Parents are addressed with "Sie" on the website (builder's call, 2026-12-11); the co-founder should proofread all German.
 **Glossary:**
 | Term | Meaning |
 |------|---------|
@@ -154,7 +154,7 @@
 |-------|-------|
 | Deep ZAP1 fit | 20 exams, 179 tasks, 205 skills; most-tested types (e.g. motion problems in 18 of 20 years) first |
 | Built on learning science | Founder's ETH master thesis on Socratic AI tutoring, productive failure, knowledge tracing. TODO (founder): names, bios, permission to use "ETH" |
-| Affordable | Free vs. CHF 99–390/year apps and CHF 1,195–3,000 courses |
+| Affordable | CHF 20 a month (7 days free) vs. CHF 99–390/year apps and CHF 1,195–3,000 courses |
 | Safe for kids | No ads, no in-app purchases, AI off by default, notifications off by default (roadmap) |
 
 ## Goals
@@ -166,10 +166,12 @@
 *Decisions and tested lessons. Newest first. Keep it to about 20 active entries.*
 | Date | Learning | Evidence | Applies to | Status |
 |------|----------|----------|------------|--------|
-| 2026-12-11 | Do not mention price or a future paywall; the product is free for a long time | Founder decision (roadmap spec §2) | All copy | active |
+| 2026-12-11 | ~~Do not mention price; free for a long time~~ superseded the same day | Founder decision (roadmap spec §2) | All copy | retired |
+| 2026-12-11 | State the price openly: CHF 20 a month after a 7-day free trial; iPad and web coming soon | Founder decision (landing session) | Website copy, JSON-LD, llms.txt | active |
 | 2026-12-11 | German is the default language; offer English as a full toggle | Founder decision; one founder does not speak German | Website, app | active |
 | 2026-12-11 | Lessons that open with text cards and one format feel boring | Founder test of the MVP, n=1 | Product claims, demo videos | watch |
 
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
+- v2 (2026-12-11): price is now public (CHF 20/month after a 7-day trial), platforms updated, "Sie" for parents. Founder decisions from the landing session.
 - v1 (2026-12-11) — v1 auto-drafted from mobile repo research.

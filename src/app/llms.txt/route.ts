@@ -18,12 +18,11 @@ export function GET() {
 - Exam: ZAP1 math (Zentrale Aufnahmeprüfung, canton of Zurich): 9 tasks, 36 points, 60 minutes. The next exam day is 8 March 2027.
 - Content basis: all 20 past ZAP1 math exams from 2007 to 2026, 179 tasks, broken down into 205 small skills and 25 recurring task types.
 - Lessons: one task per screen, instant feedback, a "Warum?" (Why?) explanation after each answer, and hints that ask a guiding question instead of giving the answer. Topics come back on a schedule so the child still remembers them on exam day.
-- Mock exams: timed, in the 60-minute ZAP format.
-- Price: free during the beta, with no ads and no in-app purchases.
-- Platform: iPhone and iPad first; Android later.
+- Price: ${site.price.trialDays} days free, then CHF ${site.price.amount} a month. No ads and nothing else to buy.
+- Platform: iPhone. iPad and web versions are coming soon; no Android version yet.
 - Languages: German (default) and English.
 - Status: in testing with a small group of families (not yet in the App Store). Waitlist open.
-- Founded by students of ETH Zurich; founder Thösam Norlha-Tsang (MSc Computer Science, ETH Zurich) has tutored more than 20 students in math and science over eight years. Gymi Mathe is not an official service of ETH Zurich or of the Zurich education department.
+- Founder: Thösam Norlha-Tsang (MSc Computer Science, ETH Zurich) has tutored more than 20 students in math and science over eight years. Gymi Mathe is not an official service of ETH Zurich or of the Zurich education department.
 
 ## Pages
 

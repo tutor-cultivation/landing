@@ -17,6 +17,8 @@ export const site = {
     role: "MSc Computer Science, ETH Zurich",
   },
   examDate: "2027-03-08",
+  // Founder decision 2026-12-11: CHF 20 a month after a 7-day free trial.
+  price: { amount: 20, currency: "CHF", trialDays: 7 },
   // Real numbers from ../mobile/research/zap1-concept-inventory.md. Never invent stats.
   stats: { exams: 20, tasks: 179, skills: 205, taskTypes: 25 },
 } as const;
