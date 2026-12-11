@@ -1,4 +1,4 @@
-import { BrainCircuit, CalendarClock, Footprints, MessageCircleQuestionMark } from "lucide-react"
+import { CalendarClock, Footprints, PencilLine, Smile } from "lucide-react"
 
 import { BlurFade } from "@/components/ui/blur-fade"
 import type { Dictionary } from "@/i18n/dictionaries"
@@ -6,7 +6,7 @@ import type { Dictionary } from "@/i18n/dictionaries"
 import { Container, Section, SectionHeading } from "./primitives"
 
 // One icon per research principle, in the order of `why.items`.
-const ICONS = [BrainCircuit, CalendarClock, Footprints, MessageCircleQuestionMark]
+const ICONS = [PencilLine, CalendarClock, Footprints, Smile]
 
 export function WhyItWorks({ t }: { t: Dictionary["why"] }) {
   return (

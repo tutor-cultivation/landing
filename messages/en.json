@@ -5,7 +5,8 @@
     "languages": { "de": { "short": "DE", "name": "Deutsch" }, "en": { "short": "EN", "name": "English" } },
     "pauseAnimation": "Pause the app preview",
     "playAnimation": "Play the app preview",
-    "compareCriterion": "Criterion"
+    "compareCriterion": "Criterion",
+    "llmsTxt": "llms.txt"
   },
   "meta": {
     "title": "Gymi Mathe: math practice for the Zurich Gymiprüfung (ZAP)",

@@ -5,7 +5,8 @@
     "languages": { "de": { "short": "DE", "name": "Deutsch" }, "en": { "short": "EN", "name": "English" } },
     "pauseAnimation": "App-Vorschau anhalten",
     "playAnimation": "App-Vorschau abspielen",
-    "compareCriterion": "Kriterium"
+    "compareCriterion": "Kriterium",
+    "llmsTxt": "llms.txt"
   },
   "meta": {
     "title": "Gymi Mathe: Mathe üben für die Gymiprüfung (ZAP)",

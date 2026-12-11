@@ -16,7 +16,6 @@ export function Hero({
   waitlist: Dictionary["waitlist"]
   ui: Dictionary["ui"]
 }) {
-  const lastWord = t.rotateWords[t.rotateWords.length - 1]
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden bg-squared pt-14 pb-20 sm:pt-18 sm:pb-24">
       <HeroMotionProvider>
@@ -31,7 +30,7 @@ export function Hero({
             </h1>
             <p className="mt-6 max-w-xl text-lead text-pretty text-ink-muted">
               <span className="sr-only">
-                {t.rotatePrefix} {lastWord}
+                {t.rotatePrefix} {t.rotateWords.join(" ")}
               </span>
               <span aria-hidden="true">
                 {t.rotatePrefix} <HeroRotator words={t.rotateWords} />

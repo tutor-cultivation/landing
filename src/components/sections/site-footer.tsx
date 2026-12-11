@@ -6,6 +6,9 @@ import type { Dictionary } from "@/i18n/dictionaries"
 import { LanguageSwitch } from "./site-nav"
 import { Container } from "./primitives"
 
+const linkClass =
+  "inline-flex min-h-6 items-center rounded-sm font-semibold underline decoration-line decoration-[1.5px] underline-offset-4 transition-colors duration-150 hover:text-ink hover:decoration-current"
+
 export function SiteFooter({
   t,
   ui,
@@ -33,12 +36,20 @@ export function SiteFooter({
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-6 items-center rounded-sm font-semibold underline decoration-line decoration-[1.5px] underline-offset-4 transition-colors duration-150 hover:text-ink hover:decoration-current"
+                    className={linkClass}
                   >
                     {link.label}
                   </Link>
                 </li>
               ))}
+              <li>
+                <a
+                  href="/llms.txt"
+                  className={linkClass}
+                >
+                  {ui.llmsTxt}
+                </a>
+              </li>
             </ul>
           </nav>
           <LanguageSwitch locale={locale} ui={ui} label={nav.language} />
