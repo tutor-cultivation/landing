@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Caveat, Nunito } from "next/font/google";
 import { htmlLang, locales } from "@/i18n/config";
@@ -20,7 +21,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const locale = await getLocale();
   return (
     <html lang={htmlLang[locale]} className={`${nunito.variable} ${caveat.variable} antialiased`}>
-      <body className="min-h-dvh bg-paper text-ink font-ui">{children}</body>
+      <body className="min-h-dvh bg-paper text-ink font-ui">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

@@ -1,0 +1,13 @@
+# Task: build the page sections (look A, Notebook)
+
+Build the full landing page in `src/app/[lang]/page.tsx` from one Server Component per section in `src/components/sections/`: nav (logo, DE/EN switch linking /de and /en, anchor links, CTA), hero, proof marquee + ETH line, how it works, features bento, stats, why it works, testimonials (renders nothing while `src/content/testimonials.ts` is empty), compare table, FAQ (native `<details>`, answers in the HTML), founder note, final CTA, footer (links to /[lang]/changelog, /[lang]/impressum, /[lang]/datenschutz). Add a skip link and `id="main"`.
+
+**Look**: port version A of `docs/superpowers/specs/assets/prototype-a-b.html` (open it; `data-theme="a"` rules only) to Tailwind with the tokens in `src/app/globals.css`. Keep the squared paper, highlighter mark, Caveat pen notes (decorative, `aria-hidden`), 3D lip buttons, the offset-shadow final CTA box. Improve on it with the `better-ui`, `better-layout`, `better-typography`, `better-motion` and `better-accessibility` skills (read their SKILL.md). Mobile first: check 375 / 768 / 1280 / 1440.
+
+**Motion** (use the installed Magic UI components in `src/components/ui/`: marquee, number-ticker, word-rotate, blur-fade, highlighter, iphone; adapt them if needed): word-rotate in the hero, highlighter on the title mark, blur-fade on scroll, marquee of topics (pauses on hover/focus), number ticker with the final number in the server HTML, hero phone demo loop (an option gets selected, the feedback sheet slides up) built with `motion`. Every animation has a `prefers-reduced-motion` fallback (static or opacity only). Keep client components small; sections stay Server Components and pass message slices as props.
+
+**Strings**: all from `getDictionary()` (`messages/*.json`). Do not change existing values (the copy worker rewrites them in parallel; key structure and array lengths stay). If you need a new string (aria labels etc.), add it to BOTH files under a new top-level `"ui"` object only. Stats numbers come from `src/lib/site.ts`.
+
+**Waitlist**: render `<WaitlistForm t={t.waitlist} id="email-hero" source="hero" />` in the hero and one with `source="final"` in the final CTA; do not edit `src/components/waitlist/**` (another worker owns it). Keep `<JsonLd locale={locale} />` in the page.
+
+**Review**: when it works, run the dev server and screenshot `/de` and `/en` with headless Chrome (command in `.claude/agents/design-reviewer.md`). Then run the `design-reviewer` agent via the Agent tool (give it the running URL and tell it to read `.claude/agents/design-reviewer.md` as its instructions) and fix every blocker and major.

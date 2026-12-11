@@ -18,84 +18,93 @@ type AnnotationAction =
 interface HighlighterProps {
   children: React.ReactNode
   action?: AnnotationAction
-  color?: string
+  /** CSS custom property holding the colour, e.g. "--color-highlighter" (SVG attributes cannot read var()). */
+  colorVar?: string
   strokeWidth?: number
   animationDuration?: number
   iterations?: number
-  padding?: number
+  padding?: number | [number, number] | [number, number, number, number]
   multiline?: boolean
   isView?: boolean
+  /** Delay before the stroke draws, in ms. */
+  delay?: number
+  className?: string
 }
 
+/**
+ * Magic UI highlighter, adapted: colour from a design token, an optional start delay,
+ * no animation under prefers-reduced-motion, and resizes redraw without replaying the stroke.
+ */
 export function Highlighter({
   children,
   action = "highlight",
-  color = "#ffd1dc",
+  colorVar = "--color-highlighter",
   strokeWidth = 1.5,
   animationDuration = 600,
   iterations = 2,
   padding = 2,
   multiline = true,
   isView = false,
+  delay = 0,
+  className,
 }: HighlighterProps) {
   const elementRef = useRef<HTMLSpanElement>(null)
-
-  const isInView = useInView(elementRef, {
-    once: true,
-    margin: "-10%",
-  })
-
-  // If isView is false, always show. If isView is true, wait for inView
+  const isInView = useInView(elementRef, { once: true, margin: "-10%" })
   const shouldShow = !isView || isInView
 
   useLayoutEffect(() => {
     const element = elementRef.current
-    let annotation: RoughAnnotation | null = null
-    let resizeObserver: ResizeObserver | null = null
+    if (!shouldShow || !element) return
 
-    if (shouldShow && element) {
-      const annotationConfig = {
-        type: action,
-        color,
-        strokeWidth,
-        animationDuration,
-        iterations,
-        padding,
-        multiline,
+    const color =
+      getComputedStyle(element).getPropertyValue(colorVar).trim() || "currentColor"
+    const animate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const annotation: RoughAnnotation = annotate(element, {
+      type: action,
+      color,
+      strokeWidth,
+      animationDuration,
+      iterations,
+      padding,
+      multiline,
+      animate,
+    })
+
+    const timer = window.setTimeout(() => annotation.show(), animate ? delay : 0)
+
+    let first = true
+    const resizeObserver = new ResizeObserver(() => {
+      // The first callback fires on observe(); only later ones are real resizes.
+      if (first) {
+        first = false
+        return
       }
-
-      const currentAnnotation = annotate(element, annotationConfig)
-      annotation = currentAnnotation
-      currentAnnotation.show()
-
-      resizeObserver = new ResizeObserver(() => {
-        currentAnnotation.hide()
-        currentAnnotation.show()
-      })
-
-      resizeObserver.observe(element)
-      resizeObserver.observe(document.body)
-    }
+      annotation.animate = false
+      annotation.hide()
+      annotation.show()
+    })
+    resizeObserver.observe(element)
+    resizeObserver.observe(document.body)
 
     return () => {
-      annotation?.remove()
-      if (resizeObserver) {
-        resizeObserver.disconnect()
-      }
+      window.clearTimeout(timer)
+      resizeObserver.disconnect()
+      annotation.remove()
     }
   }, [
     shouldShow,
     action,
-    color,
+    colorVar,
     strokeWidth,
     animationDuration,
     iterations,
     padding,
     multiline,
+    delay,
   ])
 
   return (
-    <span ref={elementRef} className="relative inline-block bg-transparent">
+    <span ref={elementRef} className={`relative bg-transparent box-decoration-clone ${className ?? ""}`}>
       {children}
     </span>
   )

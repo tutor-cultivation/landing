@@ -1,10 +1,10 @@
 "use client"
 
-import { useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import {
-  AnimatePresence,
   motion,
   useInView,
+  useReducedMotion,
   type MotionProps,
   type UseInViewOptions,
   type Variants,
@@ -15,10 +15,6 @@ type MarginType = UseInViewOptions["margin"]
 interface BlurFadeProps extends MotionProps {
   children: React.ReactNode
   className?: string
-  variant?: {
-    hidden: { y: number }
-    visible: { y: number }
-  }
   duration?: number
   delay?: number
   offset?: number
@@ -28,67 +24,67 @@ interface BlurFadeProps extends MotionProps {
   blur?: string
 }
 
-const getFilter = (v: Variants[string]) =>
-  typeof v === "function" ? undefined : v.filter
-
+/**
+ * Magic UI blur-fade, adapted to the better-motion entrance values (opacity, 4px blur,
+ * 12px travel, 300ms ease-out). Under prefers-reduced-motion it is an opacity fade only.
+ * `data-blur-fade` lets the page's <noscript> style reveal content when JS is off.
+ *
+ * Fail-safe for `inView`: the server renders the content visible. After hydration, only an element
+ * that is still below the fold is hidden (instantly, off-screen) and then fades in when scrolled to.
+ * So a slow or failed script, a crawler or a full-page screenshot never sees an empty section.
+ */
 export function BlurFade({
   children,
   className,
-  variant,
-  duration = 0.4,
+  duration = 0.3,
   delay = 0,
-  offset = 6,
-  direction = "down",
+  offset = 12,
+  direction = "up",
   inView = false,
-  inViewMargin = "-50px",
-  blur = "6px",
+  inViewMargin = "0px 0px -10% 0px",
+  blur = "4px",
   ...props
 }: BlurFadeProps) {
   const ref = useRef(null)
+  const reduce = useReducedMotion()
   const inViewResult = useInView(ref, { once: true, margin: inViewMargin })
-  const isInView = !inView || inViewResult
-  const defaultVariants: Variants = {
-    hidden: {
-      [direction === "left" || direction === "right" ? "x" : "y"]:
-        direction === "right" || direction === "down" ? -offset : offset,
-      opacity: 0,
-      filter: `blur(${blur})`,
-    },
-    visible: {
-      [direction === "left" || direction === "right" ? "x" : "y"]: 0,
-      opacity: 1,
-      filter: `blur(0px)`,
-    },
+  // inView mode: start visible; arm the entrance only for elements below the fold at mount.
+  const [armed, setArmed] = useState(false)
+  useEffect(() => {
+    if (!inView || !ref.current) return
+    const top = (ref.current as HTMLElement).getBoundingClientRect().top
+    if (top > window.innerHeight) setArmed(true)
+  }, [inView])
+  const isInView = inView ? !armed || inViewResult : true
+  const axis = direction === "left" || direction === "right" ? "x" : "y"
+  const from = direction === "right" || direction === "down" ? -offset : offset
+
+  // Same variants on server and client (no hydration mismatch). Under reduced motion the
+  // travel and blur resolve instantly while still invisible, so only the opacity fade shows.
+  const variants: Variants = {
+    hidden: { [axis]: from, opacity: 0, filter: `blur(${blur})` },
+    visible: { [axis]: 0, opacity: 1, filter: "blur(0px)" },
   }
-  const combinedVariants = variant ?? defaultVariants
-
-  const hiddenFilter = getFilter(combinedVariants.hidden)
-  const visibleFilter = getFilter(combinedVariants.visible)
-
-  const shouldTransitionFilter =
-    hiddenFilter != null &&
-    visibleFilter != null &&
-    hiddenFilter !== visibleFilter
+  const fade = { delay, duration, ease: "easeOut" as const }
 
   return (
-    <AnimatePresence>
-      <motion.div
-        ref={ref}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-        exit="hidden"
-        variants={combinedVariants}
-        transition={{
-          delay: 0.04 + delay,
-          duration,
-          ease: "easeOut",
-          ...(shouldTransitionFilter ? { filter: { duration } } : {}),
-        }}
-        className={className}
-        {...props}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+    <motion.div
+      ref={ref}
+      data-blur-fade=""
+      initial={inView ? false : "hidden"}
+      animate={isInView ? "visible" : "hidden"}
+      variants={variants}
+      transition={
+        !isInView
+          ? { duration: 0 } // hide instantly while off-screen
+          : reduce
+            ? { ...fade, [axis]: { duration: 0 }, filter: { duration: 0 } }
+            : fade
+      }
+      className={className}
+      {...props}
+    >
+      {children}
+    </motion.div>
   )
 }

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gymi Mathe: landing prototype (A / B)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Caveat:wght@600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ---------- */
+[data-theme="a"]{ /* Notebook: values from mobile/src/global.css */
+  --bg:#FBFAF6; --bg-alt:#F2F2EE; --surface:#FFFFFF; --ink:#1C2333; --muted:#565D6B;
+  --border:#DFE1E6; --border-strong:#6A707C; --accent:#2445B3; --accent-ink:#fff; --accent-lip:#172E7E;
+  --accent-tint:#E9EEFC; --pen:#2B4FCF; --hl:#FFE45C; --correct:#1B7044; --correct-tint:#E4F1E8;
+  --grid:#E4E9F1; --radius:16px; --font-ui:'Nunito',system-ui,sans-serif; --font-display:'Nunito',system-ui,sans-serif;
+  --display-weight:900; --hero-bg:var(--bg); --hero-ink:var(--ink); --hero-muted:var(--muted);
+}
+[data-theme="b"]{ /* Bold marketing: Brilliant / Knowunity energy */
+  --bg:#FFFFFF; --bg-alt:#F5F3FF; --surface:#FFFFFF; --ink:#120F2B; --muted:#5A5776;
+  --border:#E7E4F5; --border-strong:#7C78A0; --accent:#6D3BFF; --accent-ink:#fff; --accent-lip:#4A1FD1;
+  --accent-tint:#EFE9FF; --pen:#6D3BFF; --hl:#C6F432; --correct:#0F8A5F; --correct-tint:#E2F6EE;
+  --grid:rgba(255,255,255,.07); --radius:22px; --font-ui:'Inter',system-ui,sans-serif; --font-display:'Bricolage Grotesque',system-ui,sans-serif;
+  --display-weight:800; --hero-bg:#0E0A2A; --hero-ink:#FFFFFF; --hero-muted:#BDB7E6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-ui);color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .3s}
+img{max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--display-weight);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,68px)}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:20px;letter-spacing:-.01em;line-height:1.25}
+p{text-wrap:pretty}
+.muted{color:var(--muted)}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+section{padding:96px 0}
+.center{text-align:center}
+.section-head{max-width:640px;margin:0 auto 56px;text-align:center}
+.section-head p{margin-top:14px;font-size:18px;color:var(--muted)}
+
+/* ---------- Prototype switcher ---------- */
+.switcher{position:fixed;z-index:100;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:5px;background:#111;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:600 14px Inter,sans-serif}
+.switcher button{white-space:nowrap;border:0;background:transparent;color:#bbb;padding:9px 16px;border-radius:999px;cursor:pointer;font:inherit}
+.switcher button[aria-pressed="true"]{background:#fff;color:#111}
+.switcher span{color:#777;padding:9px 10px 9px 14px}
+.proto-note{display:inline-block;font:600 12px Inter,sans-serif;background:#FFF4CC;color:#6B4E00;border:1px dashed #C9A100;border-radius:8px;padding:4px 10px;margin-top:16px}
+
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(1.4) blur(12px);background:color-mix(in srgb,var(--hero-bg) 82%,transparent);border-bottom:1px solid color-mix(in srgb,var(--hero-ink) 10%,transparent)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:var(--display-weight);font-size:21px;color:var(--hero-ink);text-decoration:none}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:18px}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:var(--hero-muted);text-decoration:none;font-weight:600;font-size:15px}
+.nav-links a:hover{color:var(--hero-ink)}
+.lang{display:flex;border:1.5px solid color-mix(in srgb,var(--hero-ink) 25%,transparent);border-radius:999px;overflow:hidden;font-size:13px;font-weight:700}
+.lang button{border:0;background:transparent;color:var(--hero-muted);padding:5px 10px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--hero-ink);color:var(--hero-bg)}
+@media (max-width:820px){.nav-links a{display:none}}
+
+/* ---------- Buttons ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border:0;border-radius:14px;font:800 16px var(--font-ui);cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .12s cubic-bezier(.2,0,0,1),box-shadow .12s,background .2s}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+[data-theme="a"] .btn-primary{box-shadow:0 4px 0 var(--accent-lip)}
+[data-theme="a"] .btn-primary:active{transform:translateY(4px);box-shadow:0 0 0 var(--accent-lip)}
+[data-theme="a"] .btn-small{height:40px;padding:0 16px;font-size:14px;border-radius:12px}
+[data-theme="b"] .btn{border-radius:999px}
+[data-theme="b"] .btn-small{height:40px;padding:0 18px;font-size:14px}
+[data-theme="b"] .btn-primary{overflow:hidden;background:linear-gradient(135deg,#7B4DFF,#5B2BEA);box-shadow:0 8px 24px rgba(109,59,255,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+[data-theme="b"] .btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:shimmer 3.2s ease-in-out infinite}
+[data-theme="b"] .btn-primary:active{transform:scale(.97)}
+@keyframes shimmer{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:var(--hero-bg);color:var(--hero-ink);padding:72px 0 96px;overflow:hidden}
+[data-theme="a"] .hero{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;background-position:-1px -1px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative;z-index:2}
+.hero-grid>*{min-width:0}
+html,body{overflow-x:hidden}
+@media (max-width:600px){.mark{white-space:normal}.hero p.lead{font-size:18px}}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.phone-col{order:2}}
+.hero p.lead{font-size:20px;color:var(--hero-muted);margin:22px 0 32px;max-width:560px}
+.hero .eyebrow{color:var(--accent)}
+[data-theme="b"] .hero .eyebrow{color:#C6B8FF;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;text-transform:none;letter-spacing:0;font-weight:600}
+.hero h1{margin-top:18px}
+.rotator{display:inline-grid;vertical-align:bottom}
+.rotator span{grid-area:1/1;opacity:0;transform:translateY(.4em);filter:blur(6px);transition:opacity .45s,transform .45s cubic-bezier(.2,0,0,1),filter .45s;white-space:nowrap}
+.rotator span.on{opacity:1;transform:none;filter:none}
+.rotator span.off{opacity:0;transform:translateY(-.4em);filter:blur(6px)}
+/* A: highlighter mark */
+.mark{position:relative;white-space:nowrap}
+[data-theme="a"] .mark{background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 92%,transparent 92%) no-repeat 0 0/0% 100%;animation:mark 1s .5s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes mark{to{background-size:100% 100%}}
+/* B: aurora text */
+[data-theme="b"] .mark{background:linear-gradient(90deg,#B49BFF,#7DE2FF,#C6F432,#FF9BD2,#B49BFF);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:aurora 8s linear infinite}
+@keyframes aurora{to{background-position:300% 0}}
+.hand{display:none;font-family:'Caveat',cursive;font-weight:600;color:var(--pen);font-size:26px;line-height:1}
+[data-theme="a"] .hand{display:block}
+.hero .hand{position:absolute;transform:rotate(-4deg)}
+/* B background effects */
+.glow,.squares{display:none}
+[data-theme="b"] .glow{display:block;position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;z-index:0}
+.glow.g1{width:520px;height:520px;background:#6D3BFF;top:-160px;right:-80px}
+.glow.g2{width:420px;height:420px;background:#00C2FF;bottom:-220px;left:-120px;opacity:.3}
+[data-theme="b"] .squares{display:block;position:absolute;inset:0;z-index:1;-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%)}
+.squares svg{width:100%;height:100%}
+.squares rect.cell{fill:none;stroke:rgba(255,255,255,.07)}
+.squares rect.lit{fill:#8B6BFF;opacity:0;transition:opacity 1.6s}
+
+/* ---------- Waitlist form (ForgeUI-style) ---------- */
+.wl{display:flex;gap:10px;max-width:520px;position:relative}
+.field{position:relative;flex:1}
+.field input{width:100%;height:52px;border-radius:14px;border:2px solid var(--border-strong);background:var(--surface);padding:18px 16px 4px;font:600 16px var(--font-ui);color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+[data-theme="b"] .field input{border-radius:999px;padding-left:22px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff}
+[data-theme="b"] .final .field input{border-color:var(--border-strong);background:#fff;color:var(--ink)}
+.field label{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600;pointer-events:none;transition:all .18s cubic-bezier(.2,0,0,1)}
+[data-theme="b"] .hero .field label{color:#A9A3D6;left:24px}
+.field input:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+.field input:focus+label,.field input:not(:placeholder-shown)+label{top:14px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.wl.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.wl .btn{min-width:178px}
+.spinner{width:20px;height:20px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wl.loading .btn-label{display:none}.wl.loading .spinner{display:block}
+.wl-done{display:none;align-items:center;gap:12px;height:52px;padding:0 20px;border-radius:14px;background:var(--correct-tint);color:var(--correct);font-weight:800;max-width:520px}
+.wl-done svg path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .5s .1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.wl-wrap.done .wl{display:none}.wl-wrap.done .wl-done{display:flex;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.wl-hint{font-size:14px;margin-top:10px;color:var(--hero-muted)}
+.final .wl-hint{color:var(--muted)}
+.wl-err{font-size:14px;margin-top:8px;color:#C23B2A;font-weight:700;min-height:0}
+[data-theme="b"] .hero .wl-err{color:#FF9B9B}
+@media (max-width:520px){.wl{flex-direction:column}.wl .btn{width:100%}}
+
+/* ---------- Phone mockup ---------- */
+.phone-col{display:flex;justify-content:center;position:relative}
+.phone{width:290px;height:600px;border-radius:46px;background:#111;padding:11px;box-shadow:0 30px 60px rgba(20,20,40,.25),inset 0 0 0 2px #333;position:relative}
+[data-theme="b"] .phone{box-shadow:0 40px 90px rgba(80,40,220,.55),inset 0 0 0 2px #333;transform:rotate(3deg)}
+.screen{width:100%;height:100%;border-radius:36px;background:#FBFAF6;overflow:hidden;position:relative;font-family:'Nunito',sans-serif;color:#1C2333}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:90px;height:26px;background:#111;border-radius:20px;z-index:3}
+.s-top{padding:50px 18px 0;display:flex;align-items:center;gap:10px}
+.s-x{font-size:18px;color:#565D6B}
+.s-bar{flex:1;height:10px;background:#DFE1E6;border-radius:9px;overflow:hidden}
+.s-bar i{display:block;height:100%;width:45%;background:#2445B3;border-radius:9px;transition:width .6s}
+.s-q{padding:26px 18px 10px;font-weight:800;font-size:19px;line-height:1.3}
+.s-q small{display:block;font-size:12px;font-weight:700;color:#565D6B;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.s-opts{padding:6px 18px;display:grid;gap:10px}
+.s-opt{border:2px solid #DFE1E6;border-radius:14px;padding:12px 14px;font-weight:700;font-size:16px;background:#fff;box-shadow:0 3px 0 #DFE1E6;transition:all .25s;display:flex;justify-content:space-between}
+.s-opt.sel{border-color:#1B7044;box-shadow:0 3px 0 #11502F;background:#E4F1E8}
+.s-sheet{position:absolute;left:0;right:0;bottom:0;background:#E4F1E8;padding:18px 18px 24px;transform:translateY(105%);transition:transform .45s cubic-bezier(.2,0,0,1)}
+.s-sheet.up{transform:none}
+.s-sheet b{color:#1B7044;font-size:18px;display:flex;gap:8px;align-items:center}
+.s-sheet p{font-size:13px;color:#31353D;margin:4px 0 12px;line-height:1.4}
+.s-row{display:flex;gap:8px}
+.s-btn{flex:1;height:42px;border-radius:12px;background:#1B7044;color:#fff;font-weight:800;display:grid;place-items:center;box-shadow:0 3px 0 #11502F;font-size:15px}
+.s-btn.ghost{flex:.6;background:#fff;color:#1B7044;box-shadow:0 3px 0 #11502F;border:2px solid #1B7044}
+.phone-col .hand.n1{top:-38px;left:0}
+.phone-col .hand.n2{bottom:-42px;right:0;transform:rotate(4deg)}
+@media (max-width:1100px){.phone-col .hand{display:none!important}}
+
+/* ---------- Marquee ---------- */
+.proof{padding:36px 0;border-bottom:1px solid var(--border);background:var(--bg)}
+.proof-label{text-align:center;font-weight:700;font-size:14px;color:var(--muted);margin-bottom:18px}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:14px;width:max-content;animation:scroll 38s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(calc(-50% - 7px))}}
+.chip{display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--border);background:var(--surface);font-weight:700;font-size:15px;white-space:nowrap}
+.chip i{width:10px;height:10px;border-radius:3px;display:block}
+.eth{display:flex;justify-content:center;margin-top:22px}
+.eth span{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;padding:8px 16px;border-radius:12px;background:var(--bg-alt)}
+
+/* ---------- Steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:28px;position:relative}
+[data-theme="a"] .step{box-shadow:0 4px 0 var(--border)}
+[data-theme="b"] .step{box-shadow:0 20px 40px -20px rgba(60,30,160,.25)}
+.step-n{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--font-display);font-weight:900;font-size:20px;background:var(--accent-tint);color:var(--accent);margin-bottom:18px}
+[data-theme="b"] .step-n{border-radius:50%;background:linear-gradient(135deg,#7B4DFF,#00C2FF);color:#fff}
+.step p{color:var(--muted);margin-top:8px}
+.beam{position:absolute;top:50px;left:16%;right:16%;height:2px;z-index:0;display:none}
+@media (min-width:861px){.beam{display:block}}
+[data-theme="a"] .beam{background:repeating-linear-gradient(90deg,var(--border-strong) 0 6px,transparent 6px 12px);opacity:.5}
+[data-theme="b"] .beam{background:linear-gradient(90deg,transparent,#7B4DFF,#00C2FF,transparent);background-size:200% 100%;animation:beam 2.4s linear infinite}
+@keyframes beam{from{background-position:200% 0}to{background-position:-200% 0}}
+.steps .step{z-index:1}
+
+/* ---------- Bento ---------- */
+.alt{background:var(--bg-alt)}
+[data-theme="a"] .alt{background:var(--bg-alt)}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(220px,auto);gap:20px}
+.card{grid-column:span 2;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:28px;position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.2,0,0,1),box-shadow .3s}
+.card.wide{grid-column:span 4}.card.half{grid-column:span 3}
+@media (max-width:860px){.bento{grid-template-columns:1fr}.card,.card.wide,.card.half{grid-column:auto}}
+.card p{color:var(--muted);margin-top:8px;font-size:16px}
+.card:hover{transform:translateY(-4px)}
+[data-theme="a"] .card{box-shadow:0 4px 0 var(--border)}
+[data-theme="a"] .card:hover{box-shadow:0 8px 0 var(--border)}
+/* B: shine border */
+[data-theme="b"] .card{border:0;background:#fff;isolation:isolate}
+[data-theme="b"] .card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a,0deg),#E7E4F5 0 70%,#7B4DFF 80%,#00C2FF 88%,#E7E4F5 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinA 6s linear infinite;z-index:-1}
+[data-theme="b"] .card:hover{box-shadow:0 24px 50px -20px rgba(80,40,220,.35)}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spinA{to{--a:360deg}}
+.card .viz{margin-top:20px}
+.exam-paper{font-family:'Caveat',cursive;font-size:22px;color:var(--pen);background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:12px 16px;transform:rotate(-1.5deg);line-height:1.3}
+.exam-paper small{display:block;font-family:var(--font-ui);font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.hintbubble{display:inline-block;background:var(--accent-tint);color:var(--ink);border-radius:14px 14px 14px 4px;padding:10px 14px;font-weight:600;font-size:15px;margin-top:6px}
+.path{display:flex;gap:12px;align-items:center;margin-top:18px}
+.node{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--correct);box-shadow:0 4px 0 rgba(0,0,0,.22)}
+.node.cur{background:var(--accent);outline:4px solid var(--accent-tint);animation:pulse 1.8s infinite}
+.node.lock{background:var(--border);color:var(--muted);box-shadow:none}
+@keyframes pulse{50%{outline-width:8px}}
+.free-big{font-family:var(--font-display);font-weight:var(--display-weight);font-size:56px;line-height:1;color:var(--accent)}
+
+/* ---------- Stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{text-align:center;padding:28px 12px;border-radius:var(--radius);background:var(--surface);border:1.5px solid var(--border)}
+.stat b{display:block;font-family:var(--font-display);font-weight:var(--display-weight);font-size:clamp(40px,5vw,60px);line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+[data-theme="b"] .stat b{background:linear-gradient(135deg,#6D3BFF,#00A3FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;margin-top:10px;font-weight:700;color:var(--muted);font-size:15px}
+[data-theme="b"] .stats-sec{background:var(--hero-bg)}
+[data-theme="b"] .stats-sec .section-head h2{color:#fff}
+[data-theme="b"] .stats-sec .section-head p{color:var(--hero-muted)}
+[data-theme="b"] .stats-sec .stat{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+[data-theme="b"] .stats-sec .stat b{background:linear-gradient(135deg,#B49BFF,#7DE2FF);-webkit-background-clip:text;background-clip:text}
+[data-theme="b"] .stats-sec .stat span{color:var(--hero-muted)}
+
+/* ---------- Science ---------- */
+.science{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media (max-width:760px){.science{grid-template-columns:1fr}}
+.sci{display:flex;gap:18px;padding:24px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--surface)}
+.sci-ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--accent-tint);display:grid;place-items:center;font-size:22px}
+.sci p{color:var(--muted);font-size:16px;margin-top:4px}
+
+/* ---------- Testimonials placeholder ---------- */
+.tcard{width:340px;flex:none;padding:24px;border-radius:var(--radius);background:var(--surface);border:1.5px dashed var(--border-strong);color:var(--muted);font-size:15px}
+.tcard b{display:block;color:var(--ink);margin-top:14px;font-size:14px}
+
+/* ---------- Compare ---------- */
+.compare{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;font-size:16px}
+.compare th,.compare td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--border)}
+.compare tr:last-child td{border-bottom:0}
+.compare th{font-family:var(--font-display);font-size:17px}
+.compare th.us,.compare td.us{background:var(--accent-tint)}
+.compare td.us{font-weight:800}
+.ok{color:var(--correct);font-weight:900}.no{color:var(--muted)}
+.table-scroll{overflow-x:auto}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:760px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:0 22px}
+.faq summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:800;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--accent);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 20px;color:var(--muted)}
+.faq details[open] p{animation:fadeDown .3s cubic-bezier(.2,0,0,1)}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-6px)}}
+
+/* ---------- Founder ---------- */
+.founder{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;max-width:860px;margin:0 auto;padding:36px;border-radius:var(--radius);background:var(--surface);border:1.5px solid var(--border)}
+@media (max-width:700px){.founder{grid-template-columns:1fr}}
+.avatar{width:120px;height:120px;border-radius:50%;background:var(--accent-tint);display:grid;place-items:center;font-size:44px;font-weight:900;color:var(--accent);font-family:var(--font-display)}
+.founder blockquote{font-size:19px;line-height:1.55}
+.founder cite{display:block;margin-top:14px;font-style:normal;font-weight:800}
+.founder cite span{display:block;font-weight:600;color:var(--muted);font-size:15px}
+
+/* ---------- Final CTA ---------- */
+.final{text-align:center}
+.final-box{max-width:820px;margin:0 auto;padding:64px 32px;border-radius:calc(var(--radius) + 8px);background:var(--accent-tint);position:relative;overflow:hidden}
+[data-theme="a"] .final-box{background:#fff;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+[data-theme="b"] .final-box{background:linear-gradient(135deg,#F1EBFF,#E3F7FF)}
+.final .wl,.final .wl-done{margin:28px auto 0}
+.final .wl-hint{text-align:center}
+
+footer{padding:48px 0 110px;border-top:1px solid var(--border);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+
+/* ---------- Reveal (blur-fade) ---------- */
+.reveal{opacity:0;transform:translateY(16px);filter:blur(6px);transition:opacity .7s cubic-bezier(.2,0,0,1),transform .7s cubic-bezier(.2,0,0,1),filter .7s}
+.reveal.in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .reveal{opacity:1;transform:none;filter:none}
+  .track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="switcher" role="group" aria-label="Prototype version">
+  <span>Prototype</span>
+  <button type="button" data-set="a" aria-pressed="true">A · Notebook</button>
+  <button type="button" data-set="b" aria-pressed="false">B · Bold</button>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#"><span class="logo-mark">÷</span>Gymi Mathe</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#why">Why it works</a>
+      <a href="#faq">FAQ</a>
+      <div class="lang" role="group" aria-label="Language"><button type="button" aria-pressed="false">DE</button><button type="button" aria-pressed="true">EN</button></div>
+      <a class="btn btn-primary btn-small" href="#join" style="color:#fff">Join the waitlist</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="squares" aria-hidden="true"><svg id="squares"></svg></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">For the Zurich Gymi exam (ZAP) · 6th grade math</span>
+      <h1>Gymi math prep your child will <span class="mark">actually open.</span></h1>
+      <p class="lead">Ten calm minutes a day for <span class="rotator" aria-live="off"><span class="on">fractions.</span><span>word problems.</span><span>speed and time.</span><span>geometry.</span><span>the whole ZAP.</span></span><br>Built from 20 years of real exam tasks, with hints that ask instead of tell.</p>
+      <div class="wl-wrap" id="join">
+        <form class="wl" novalidate>
+          <div class="field"><input type="email" id="e1" placeholder=" " autocomplete="email" required><label for="e1">Parent email</label></div>
+          <button class="btn btn-primary" type="submit"><span class="btn-label">Join the waitlist</span><span class="spinner" aria-hidden="true"></span></button>
+        </form>
+        <div class="wl-done" role="status"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".15"/><path d="M7 12.5l3.2 3.2L17 9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>You're on the list. We'll email you when the app opens.</div>
+        <p class="wl-err" aria-live="polite"></p>
+        <p class="wl-hint">Free during the beta. One email when it opens, no spam.</p>
+      </div>
+    </div>
+    <div class="phone-col">
+      <span class="hand n1">a real ZAP task ↘</span>
+      <div class="phone" aria-label="App preview: an exam-style fraction question answered correctly" role="img">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="s-top"><span class="s-x">✕</span><div class="s-bar"><i id="sbar"></i></div></div>
+          <div class="s-q"><small>Fractions · ZAP 2023</small>What is 5⁄9 of 2 h 33 min, in minutes?</div>
+          <div class="s-opts">
+            <div class="s-opt">75 min</div>
+            <div class="s-opt" id="sright">85 min <span></span></div>
+            <div class="s-opt">95 min</div>
+          </div>
+          <div class="s-sheet" id="ssheet"><b>✓ Correct!</b><p>2 h 33 min = 153 min. 153 : 9 = 17, and 17 · 5 = 85.</p><div class="s-row"><span class="s-btn ghost">Why?</span><span class="s-btn">Continue</span></div></div>
+        </div>
+      </div>
+      <span class="hand n2">↑ explains every step</span>
+    </div>
+  </div>
+</section>
+
+<div class="proof">
+  <p class="proof-label">Covers every topic of the ZAP1 math exam</p>
+  <div class="marquee"><div class="track" id="track"></div></div>
+  <div class="eth"><span>🎓 Founded by students at ETH Zurich</span></div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">How it works</span><h2>A little every day beats cramming in February</h2><p>Your child follows one path through all of ZAP1 math. Each day is short, and nothing is wasted on topics they already know.</p></div>
+    <div class="steps">
+      <div class="beam"></div>
+      <div class="step reveal"><div class="step-n">1</div><h3>One short lesson a day</h3><p>About ten minutes. One task per screen, instant feedback, and a clear end.</p></div>
+      <div class="step reveal" style="transition-delay:.1s"><div class="step-n">2</div><h3>Stuck? Gymi asks a question</h3><p>Hints come one at a time and lead to the next step, like a good tutor. The answer comes last.</p></div>
+      <div class="step reveal" style="transition-delay:.2s"><div class="step-n">3</div><h3>Practise like it's exam day</h3><p>Timed mock exams in the real ZAP format, with a countdown to the exam date.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">What's inside</span><h2>Made for the ZAP, not for the US curriculum</h2></div>
+    <div class="bento">
+      <div class="card wide reveal"><h3>Real exam tasks, 2007 to 2026</h3><p>Every task type that came up in the last 20 ZAP1 exams, rebuilt as exercises with fresh numbers.</p>
+        <div class="viz" style="display:flex;gap:14px;flex-wrap:wrap"><div class="exam-paper"><small>ZAP 2014 · TASK 5</small>Trees along a 120 m road, every 8 m…</div><div class="exam-paper" style="transform:rotate(1.5deg)"><small>ZAP 2022 · TASK 4</small>⅗ of the pretzels, then 3⁄7 of the rest…</div></div></div>
+      <div class="card reveal"><h3>Hints, then "Why?"</h3><p>After every answer your child can ask why.</p><div class="viz"><span class="hintbubble">What do you get if you split 153 into 9 equal parts?</span></div></div>
+      <div class="card reveal"><h3>Mistakes come back</h3><p>Wrong answers return later until they stick.</p><div class="viz" style="font-weight:800;color:var(--correct)">✓ 3 of 4 fixed today</div></div>
+      <div class="card reveal"><h3>One path through all of ZAP1</h3><p>From fractions to cube nets, in a sensible order.</p><div class="path"><span class="node">✓</span><span class="node">✓</span><span class="node cur">3</span><span class="node lock">4</span></div></div>
+      <div class="card half reveal" style="grid-column:span 2"><h3>Free. No ads.</h3><p>No gems, no hearts that block practice, no ads.</p><div class="viz free-big">CHF 0</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-sec">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">Built on the real exam</span><h2>We studied every ZAP1 math exam since 2007</h2><p>So your child practises what actually comes up.</p></div>
+    <div class="stats">
+      <div class="stat reveal"><b data-count="20">0</b><span>past exams analysed</span></div>
+      <div class="stat reveal"><b data-count="179">0</b><span>exam tasks rebuilt</span></div>
+      <div class="stat reveal"><b data-count="205">0</b><span>skills mapped</span></div>
+      <div class="stat reveal"><b data-count="25">0</b><span>recurring task types</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">Why it works</span><h2>Grounded in how children actually learn</h2><p>Our founder researches AI tutoring at ETH Zurich. Every design choice comes from learning science.</p></div>
+    <div class="science">
+      <div class="sci reveal"><div class="sci-ic">🧠</div><div><h3>Recall, not rereading</h3><p>Solving a task makes it stick better than reading a solution.</p></div></div>
+      <div class="sci reveal"><div class="sci-ic">📅</div><div><h3>Spaced repetition</h3><p>Topics come back just before they fade, timed to the exam date.</p></div></div>
+      <div class="sci reveal"><div class="sci-ic">🪜</div><div><h3>Support that fades</h3><p>Worked examples first, then less help, until your child solves it alone.</p></div></div>
+      <div class="sci reveal"><div class="sci-ic">💬</div><div><h3>Questions, not answers</h3><p>Socratic hints make your child think through the next step themselves.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">From families</span><h2>What parents say</h2><span class="proto-note">Prototype only: stays hidden on the real site until we have real quotes from beta families</span></div>
+  </div>
+  <div class="marquee"><div class="track" style="animation-duration:50s">
+    <div class="tcard">“Real parent quote goes here, with permission.”<b>Parent, Zurich</b></div><div class="tcard">“Real parent quote goes here, with permission.”<b>Parent, Winterthur</b></div><div class="tcard">“Real parent quote goes here, with permission.”<b>Parent, Uster</b></div><div class="tcard">“Real parent quote goes here, with permission.”<b>Parent, Zurich</b></div>
+    <div class="tcard">“Real parent quote goes here, with permission.”<b>Parent, Zurich</b></div><div class="tcard">“Real parent quote goes here, with permission.”<b>Parent, Winterthur</b></div><div class="tcard">“Real parent quote goes here, with permission.”<b>Parent, Uster</b></div><div class="tcard">“Real parent quote goes here, with permission.”<b>Parent, Zurich</b></div>
+  </div></div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">Compare</span><h2>Daily practice, without the tutoring bill</h2></div>
+    <div class="table-scroll reveal"><table class="compare">
+      <thead><tr><th></th><th class="us">Gymi Mathe</th><th>Private tutoring</th><th>Book of old exams</th></tr></thead>
+      <tbody>
+        <tr><td>Cost</td><td class="us">Free</td><td>CHF 80–120 per hour</td><td>About CHF 30</td></tr>
+        <tr><td>Practice every day</td><td class="us"><span class="ok">✓</span></td><td class="no">Once a week</td><td><span class="ok">✓</span></td></tr>
+        <tr><td>Instant feedback</td><td class="us"><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td class="no">Answer key only</td></tr>
+        <tr><td>Hints, step by step</td><td class="us"><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td class="no">—</td></tr>
+        <tr><td>Adapts to weak topics</td><td class="us"><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td class="no">—</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">FAQ</span><h2>Questions parents ask</h2></div>
+    <div class="faq">
+      <details class="reveal"><summary>Which exam does Gymi Mathe prepare for?</summary><p>The math part of the ZAP1, the central entrance exam for the Langzeitgymnasium in the canton of Zurich, taken in 6th grade.</p></details>
+      <details class="reveal"><summary>What does it cost?</summary><p>Nothing. Gymi Mathe is free during the beta, with no ads and no in-app purchases.</p></details>
+      <details class="reveal"><summary>When can my child start?</summary><p>We are testing with a small group of families now. Join the waitlist and we will email you as soon as the app opens to more families.</p></details>
+      <details class="reveal"><summary>Does it replace a tutor or a prep course?</summary><p>It gives daily practice with feedback between lessons, and for many children that is enough. Some families use it alongside a course.</p></details>
+      <details class="reveal"><summary>Which devices does it run on?</summary><p>iPhone and iPad first. Android follows.</p></details>
+      <details class="reveal"><summary>What happens to my child's data?</summary><p>We store only what the app needs to adapt the practice. No ads, no selling of data, servers in Europe.</p></details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="founder reveal">
+      <div class="avatar">T</div>
+      <div><blockquote>“[Founder note in your own words: why you are building this, what you saw when preparing children for the Gymi, and what you will never do to them.]”</blockquote><cite>[Name], founder<span>Master's student at ETH Zurich, researching Socratic AI tutoring</span></cite></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="final-box reveal">
+      <span class="hand" style="margin-bottom:6px">almost ready!</span>
+      <h2>Be the first to try Gymi Mathe</h2>
+      <p class="muted" style="margin-top:12px;font-size:18px">We're opening to more families before the ZAP in March 2027.</p>
+      <div class="wl-wrap">
+        <form class="wl" novalidate>
+          <div class="field"><input type="email" id="e2" placeholder=" " autocomplete="email" required><label for="e2">Parent email</label></div>
+          <button class="btn btn-primary" type="submit"><span class="btn-label">Join the waitlist</span><span class="spinner" aria-hidden="true"></span></button>
+        </form>
+        <div class="wl-done" role="status"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".15"/><path d="M7 12.5l3.2 3.2L17 9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>You're on the list. We'll email you when the app opens.</div>
+        <p class="wl-err" aria-live="polite"></p>
+        <p class="wl-hint">Free during the beta. One email when it opens, no spam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Gymi Mathe · Zurich</span><span><a href="#">Changelog</a> · <a href="#">Impressum</a> · <a href="#">Privacy</a> · DE / EN</span></div></footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
+
+// Version switch
+document.querySelectorAll('.switcher button').forEach(b => b.addEventListener('click', () => {
+  root.dataset.theme = b.dataset.set;
+  document.querySelectorAll('.switcher button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  // replay the highlighter
+  const m = document.querySelector('.hero .mark'); m.style.animation = 'none'; m.offsetHeight; m.style.animation = '';
+}));
+
+// Word rotate
+const words = [...document.querySelectorAll('.rotator span')]; let wi = 0;
+if (!reduce) setInterval(() => {
+  const cur = words[wi]; cur.classList.remove('on'); cur.classList.add('off');
+  wi = (wi + 1) % words.length; const nx = words[wi]; nx.classList.remove('off'); nx.classList.add('on');
+  setTimeout(() => cur.classList.remove('off'), 450);
+}, 2200);
+
+// Marquee of ZAP topics
+const topics = [['Fractions','#A63D82'],['Speed and time','#C25A12'],['Proportions','#6E4BC2'],['Units and measures','#2F7D3B'],['Area and perimeter','#8F6A00'],['Cube nets','#475670'],['Mental arithmetic','#0E7F7A'],['Word problems','#2E62C9'],['Loci and constructions','#475670'],['Data and averages','#87553A'],['Number puzzles','#2E62C9'],['Working backwards','#0E7F7A']];
+const track = document.getElementById('track');
+track.innerHTML = [...topics, ...topics].map(([t,c]) => `<span class="chip"><i style="background:${c}"></i>${t}</span>`).join('');
+
+// Blur-fade on scroll + number ticker
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  const n = e.target.querySelector('[data-count]'); if (n) tick(n);
+}), {threshold:.2});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+function tick(el){
+  const to = +el.dataset.count; if (reduce) { el.textContent = to; return; }
+  const t0 = performance.now(), d = 1600;
+  const f = t => { const p = Math.min((t - t0) / d, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+
+// Phone demo loop
+const right = document.getElementById('sright'), sheet = document.getElementById('ssheet'), bar = document.getElementById('sbar');
+function demo(){
+  right.classList.remove('sel'); sheet.classList.remove('up'); bar.style.width = '45%';
+  setTimeout(() => { right.classList.add('sel'); right.lastElementChild.textContent = '✓'; }, 1400);
+  setTimeout(() => { sheet.classList.add('up'); bar.style.width = '55%'; }, 2000);
+  setTimeout(() => { right.lastElementChild.textContent = ''; }, 5600);
+}
+demo(); if (!reduce) setInterval(demo, 6000);
+
+// B: flickering grid squares
+(function(){
+  const svg = document.getElementById('squares'), s = 44, cols = 40, rows = 16; let html = '';
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) html += `<rect class="cell" x="${x*s}" y="${y*s}" width="${s}" height="${s}"/>`;
+  const lit = []; for (let i = 0; i < 30; i++) lit.push(`<rect class="lit" x="0" y="0" width="${s-1}" height="${s-1}"/>`);
+  svg.innerHTML = html + lit.join('');
+  const cells = svg.querySelectorAll('rect.lit');
+  const move = r => { r.setAttribute('x', Math.floor(Math.random()*cols)*s + .5); r.setAttribute('y', Math.floor(Math.random()*rows)*s + .5); };
+  cells.forEach((r,i) => { move(r); setTimeout(function loop(){ r.style.opacity = (Math.random()*.35).toFixed(2); setTimeout(() => { r.style.opacity = 0; setTimeout(() => { move(r); loop(); }, 1600); }, 1800); }, i*180); });
+})();
+
+// Waitlist form (fake submit)
+document.querySelectorAll('.wl-wrap').forEach(w => {
+  const f = w.querySelector('form'), inp = w.querySelector('input'), err = w.querySelector('.wl-err');
+  f.addEventListener('submit', e => {
+    e.preventDefault(); err.textContent = '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value)) {
+      err.textContent = 'Please enter a valid email address.'; f.classList.remove('shake'); f.offsetWidth; f.classList.add('shake'); inp.focus(); return;
+    }
+    f.classList.add('loading');
+    setTimeout(() => { f.classList.remove('loading'); w.classList.add('done'); }, 900);
+  });
+});
+</script>
+</body>
+</html>
