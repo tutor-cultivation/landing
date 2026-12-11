@@ -37,7 +37,7 @@ export function Compare({ t, ui }: { t: Dictionary["compare"]; ui: Dictionary["u
             role="region"
             aria-labelledby="compare-title"
             tabIndex={0}
-            className="overflow-x-auto rounded-lg border-[1.5px] border-line bg-surface overscroll-x-contain"
+            className="relative overflow-x-auto rounded-lg border-[1.5px] border-line bg-surface overscroll-x-contain"
           >
             <table className="w-full min-w-[36rem] border-separate border-spacing-0 text-base">
               <thead>

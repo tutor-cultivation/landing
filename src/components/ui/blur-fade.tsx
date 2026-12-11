@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import {
   motion,
   useInView,
@@ -28,6 +28,10 @@ interface BlurFadeProps extends MotionProps {
  * Magic UI blur-fade, adapted to the better-motion entrance values (opacity, 4px blur,
  * 12px travel, 300ms ease-out). Under prefers-reduced-motion it is an opacity fade only.
  * `data-blur-fade` lets the page's <noscript> style reveal content when JS is off.
+ *
+ * Fail-safe for `inView`: the server renders the content visible. After hydration, only an element
+ * that is still below the fold is hidden (instantly, off-screen) and then fades in when scrolled to.
+ * So a slow or failed script, a crawler or a full-page screenshot never sees an empty section.
  */
 export function BlurFade({
   children,
@@ -44,7 +48,14 @@ export function BlurFade({
   const ref = useRef(null)
   const reduce = useReducedMotion()
   const inViewResult = useInView(ref, { once: true, margin: inViewMargin })
-  const isInView = !inView || inViewResult
+  // inView mode: start visible; arm the entrance only for elements below the fold at mount.
+  const [armed, setArmed] = useState(false)
+  useEffect(() => {
+    if (!inView || !ref.current) return
+    const top = (ref.current as HTMLElement).getBoundingClientRect().top
+    if (top > window.innerHeight) setArmed(true)
+  }, [inView])
+  const isInView = inView ? !armed || inViewResult : true
   const axis = direction === "left" || direction === "right" ? "x" : "y"
   const from = direction === "right" || direction === "down" ? -offset : offset
 
@@ -60,10 +71,16 @@ export function BlurFade({
     <motion.div
       ref={ref}
       data-blur-fade=""
-      initial="hidden"
+      initial={inView ? false : "hidden"}
       animate={isInView ? "visible" : "hidden"}
       variants={variants}
-      transition={reduce ? { ...fade, [axis]: { duration: 0 }, filter: { duration: 0 } } : fade}
+      transition={
+        !isInView
+          ? { duration: 0 } // hide instantly while off-screen
+          : reduce
+            ? { ...fade, [axis]: { duration: 0 }, filter: { duration: 0 } }
+            : fade
+      }
       className={className}
       {...props}
     >
