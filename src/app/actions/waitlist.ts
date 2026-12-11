@@ -56,7 +56,7 @@ export async function joinWaitlist(prev: WaitlistState, formData: FormData): Pro
     }
     if (!warnedMissingEnv) {
       warnedMissingEnv = true;
-      console.error("[waitlist] NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY is not set; signups fail.");
+      console.error("[waitlist] SUPABASE_URL or SUPABASE_PUBLISHABLE_KEY is not set; signups fail.");
     }
     return result("error", entry.email);
   }
