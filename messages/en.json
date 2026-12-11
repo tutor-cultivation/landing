@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Gymi Mathe: math practice for the Zurich Gymiprüfung (ZAP)",
-    "description": "Prepare for the math part of the Zurich Gymiprüfung (ZAP1) in short daily lessons built on all 20 past exams since 2007. Free during the beta.",
+    "description": "Prepare for the math part of the Zurich Gymiprüfung (ZAP1) in short daily lessons built on all 20 past exams since 2007. 7 days free, then CHF 20 a month.",
     "ogAlt": "Gymi Mathe: math prep app for the Zurich Gymi exam (ZAP1)"
   },
   "nav": {
@@ -38,7 +38,7 @@
     "label": "Parent email",
     "submit": "Join the waitlist",
     "submitting": "Joining…",
-    "hint": "Free during the beta. We only email you when your access is ready.",
+    "hint": "Free for 7 days, then CHF 20 a month. We only email you when your access is ready.",
     "success": "You're on the list. We'll email you when your access is ready.",
     "already": "This email is already on the list. We'll be in touch when your access is ready.",
     "invalid": "Please check the email address, for example name@example.ch.",
@@ -67,8 +67,8 @@
     "exam": { "title": "The task types the ZAP repeats", "body": "The 20 exams since 2007 draw on 25 task types, and 24 of them come up more than once. The lesson plan follows them, most-tested first, with fresh numbers.", "samples": ["Lamps along a 120 m path, one every 15 m…", "⅖ of the marbles, then ¼ of the rest…"], "sampleLabels": ["Fence posts", "Fraction of the rest"] },
     "hints": { "title": "Hints, then \"Why?\"", "body": "Each hint shows the next step, so your child gets unstuck without you having to explain. After every answer, \"Why?\" walks through the solution.", "bubble": "What do you get if you split 160 minutes into 4 equal parts?" },
     "mistakes": { "title": "Missed tasks come back", "body": "A missed task returns at the end of the lesson, and older topics come back on a plan that runs up to exam day.", "badge": "3 of 4 now solved" },
-    "path": { "title": "One path through ZAP1 math", "body": "The path is planned across all of ZAP1 math, from smart calculation to cube nets, and grows unit by unit during the beta." },
-    "free": { "title": "Free, without ads", "body": "Everything in the app is free during the beta, and your child can practise as often as they like.", "price": "CHF 0" }
+    "path": { "title": "One path through ZAP1 math", "body": "The path is planned across all of ZAP1 math, from smart calculation to cube nets, and grows unit by unit." },
+    "free": { "title": "One price, no ads", "body": "Try it free for 7 days. After that, CHF 20 a month covers everything, and your child can practise as often as they like.", "price": "CHF 20" }
   },
   "stats": {
     "eyebrow": "Built on the real exam",
@@ -99,7 +99,7 @@
     "title": "Daily practice without the tutoring bill",
     "columns": ["Gymi Mathe", "Private tutoring", "Past exam papers"],
     "rows": [
-      { "label": "Cost", "values": ["Free during the beta", "CHF 80–120 per hour", "Free"] },
+      { "label": "Cost", "values": ["CHF 20 a month, first 7 days free", "CHF 80–120 per hour", "Free"] },
       { "label": "When", "values": ["Any day, about 10 min", "Set appointments", "Any day"] },
       { "label": "Instant feedback", "values": ["yes", "yes", "Answer key only"] },
       { "label": "Hints, step by step", "values": ["yes", "yes", "no"] },
@@ -113,10 +113,10 @@
     "title": "Questions parents ask",
     "items": [
       { "q": "Which exam does Gymi Mathe prepare for?", "a": "Gymi Mathe prepares for the math part of the ZAP1, the central entrance exam for the Langzeitgymnasium in the canton of Zurich. Children take it in 6th grade. The math part has 9 tasks in 60 minutes, and the next exam is on 8 March 2027." },
-      { "q": "What does it cost?", "a": "Gymi Mathe is free during the beta. There are no ads and no in-app purchases." },
+      { "q": "What does it cost?", "a": "Gymi Mathe costs CHF 20 a month, and the first 7 days are free. There are no ads and nothing else to buy." },
       { "q": "When can my child start?", "a": "Your child can start when we open the app to more families, and families on the waitlist get access first. Right now the app is in a closed test." },
       { "q": "Does it replace a tutor or a prep course?", "a": "Gymi Mathe is daily practice, so it can stand on its own or sit alongside a course or tutor. Your child practises about ten minutes a day with instant feedback, including the days without a lesson." },
-      { "q": "Which devices does it run on?", "a": "Gymi Mathe runs on iPhone. There is no Android version yet." },
+      { "q": "Which devices does it run on?", "a": "Gymi Mathe runs on iPhone. Versions for iPad and the web are coming soon. There is no Android version yet." },
       { "q": "What happens to my child's data?", "a": "We never sell your child's data and show no ads. The lessons use no live AI." }
     ]
   },

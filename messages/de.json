@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Gymi Mathe: Mathe üben für die Gymiprüfung (ZAP)",
-    "description": "Mathe für die Gymiprüfung (ZAP1) üben: kurze tägliche Lektionen, aufgebaut auf allen 20 ZAP-Prüfungen seit 2007. Während der Beta kostenlos.",
+    "description": "Mathe für die Gymiprüfung (ZAP1) üben: kurze tägliche Lektionen, aufgebaut auf allen 20 ZAP-Prüfungen seit 2007. 7 Tage gratis, danach Fr. 20.– pro Monat.",
     "ogAlt": "Gymi Mathe: Mathe-App für die Gymiprüfung im Kanton Zürich (ZAP1)"
   },
   "nav": {
@@ -38,7 +38,7 @@
     "label": "E-Mail der Eltern",
     "submit": "Auf die Warteliste",
     "submitting": "Wird eingetragen…",
-    "hint": "Während der Beta kostenlos. Wir schreiben Ihnen nur, wenn Ihr Zugang bereit ist.",
+    "hint": "7 Tage gratis, danach Fr. 20.– pro Monat. Wir schreiben Ihnen nur, wenn Ihr Zugang bereit ist.",
     "success": "Sie sind auf der Liste. Wir schreiben Ihnen, sobald Ihr Zugang bereit ist.",
     "already": "Diese E-Mail-Adresse ist schon auf der Liste. Wir melden uns, sobald Ihr Zugang bereit ist.",
     "invalid": "Bitte prüfen Sie die E-Mail-Adresse, zum Beispiel name@beispiel.ch.",
@@ -67,8 +67,8 @@
     "exam": { "title": "Was die ZAP immer wieder prüft", "body": "Die 20 Prüfungen seit 2007 bestehen aus 25 Aufgabentypen, 24 davon kommen mehrmals vor. Der Lektionsplan folgt ihnen, die häufigsten zuerst, mit neuen Zahlen.", "samples": ["Laternen an einem 120 m langen Weg, alle 15 m…", "⅖ der Murmeln, dann ¼ vom Rest…"], "sampleLabels": ["Zaunpfähle", "Bruchteil vom Rest"] },
     "hints": { "title": "Hinweise, dann «Warum?»", "body": "Jeder Hinweis führt zum nächsten Schritt, so kommt Ihr Kind weiter, ohne dass Sie erklären müssen. Nach jeder Antwort zeigt «Warum?» den Lösungsweg.", "bubble": "Was erhältst du, wenn du 160 Minuten in 4 gleiche Teile teilst?" },
     "mistakes": { "title": "Verpasstes kommt nochmals dran", "body": "Eine nicht gelöste Aufgabe kommt am Ende der Lektion zurück, ältere Themen nach einem Plan bis zum Prüfungstag.", "badge": "3 von 4 jetzt gelöst" },
-    "path": { "title": "Ein Weg durch die ZAP1-Mathe", "body": "Der Weg ist für die ganze ZAP1-Mathe geplant, vom geschickten Rechnen bis zu den Würfelnetzen, und wächst während der Beta Einheit für Einheit." },
-    "free": { "title": "Kostenlos, ohne Werbung", "body": "Während der Beta ist alles in der App kostenlos, und Ihr Kind kann so oft üben, wie es möchte.", "price": "Fr. 0" }
+    "path": { "title": "Ein Weg durch die ZAP1-Mathe", "body": "Der Weg ist für die ganze ZAP1-Mathe geplant, vom geschickten Rechnen bis zu den Würfelnetzen, und wächst Einheit für Einheit." },
+    "free": { "title": "Ein Preis, keine Werbung", "body": "Die ersten 7 Tage sind gratis. Danach ist mit Fr. 20.– pro Monat alles inbegriffen, und Ihr Kind kann so oft üben, wie es möchte.", "price": "Fr. 20.–" }
   },
   "stats": {
     "eyebrow": "Auf 20 Jahren ZAP aufgebaut",
@@ -99,7 +99,7 @@
     "title": "Täglich üben, ohne Nachhilfekosten",
     "columns": ["Gymi Mathe", "Private Nachhilfe", "Alte Prüfungen"],
     "rows": [
-      { "label": "Kosten", "values": ["Während der Beta kostenlos", "Fr. 80–120 pro Stunde", "Kostenlos"] },
+      { "label": "Kosten", "values": ["Fr. 20.– pro Monat, 7 Tage gratis", "Fr. 80–120 pro Stunde", "Kostenlos"] },
       { "label": "Wann", "values": ["Jeden Tag, etwa 10 Min.", "Feste Termine", "Jeden Tag"] },
       { "label": "Sofortige Rückmeldung", "values": ["yes", "yes", "Nur Lösungsblatt"] },
       { "label": "Hinweise Schritt für Schritt", "values": ["yes", "yes", "no"] },
@@ -113,10 +113,10 @@
     "title": "Was Eltern fragen",
     "items": [
       { "q": "Auf welche Prüfung bereitet Gymi Mathe vor?", "a": "Gymi Mathe bereitet auf den Matheteil der ZAP1 vor, der zentralen Aufnahmeprüfung für das Langzeitgymnasium im Kanton Zürich. Die Kinder legen sie in der 6. Klasse ab. Der Matheteil hat 9 Aufgaben in 60 Minuten, die nächste Prüfung findet am 8. März 2027 statt." },
-      { "q": "Was kostet es?", "a": "Gymi Mathe ist während der Beta kostenlos. Es gibt keine Werbung und keine In-App-Käufe." },
+      { "q": "Was kostet es?", "a": "Gymi Mathe kostet Fr. 20.– pro Monat, die ersten 7 Tage sind gratis. Es gibt keine Werbung und sonst nichts zu kaufen." },
       { "q": "Wann kann mein Kind anfangen?", "a": "Ihr Kind kann anfangen, sobald wir die App für mehr Familien öffnen. Familien auf der Warteliste erhalten zuerst Zugang. Im Moment läuft ein geschlossener Test." },
       { "q": "Ersetzt es Nachhilfe oder einen Vorbereitungskurs?", "a": "Gymi Mathe ist tägliches Üben und funktioniert allein oder zusätzlich zu einem Kurs oder zur Nachhilfe. Ihr Kind übt etwa zehn Minuten am Tag mit sofortiger Rückmeldung, auch an Tagen ohne Kursstunde." },
-      { "q": "Auf welchen Geräten läuft es?", "a": "Gymi Mathe läuft auf dem iPhone. Eine Android-Version gibt es noch nicht." },
+      { "q": "Auf welchen Geräten läuft es?", "a": "Gymi Mathe läuft auf dem iPhone. Versionen für iPad und Web folgen bald. Eine Android-Version gibt es noch nicht." },
       { "q": "Was passiert mit den Daten meines Kindes?", "a": "Wir verkaufen die Daten Ihres Kindes nie und zeigen keine Werbung. In den Lektionen kommt keine Live-KI zum Einsatz." }
     ]
   },
