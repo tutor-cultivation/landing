@@ -27,15 +27,18 @@ const easeOut = [0.2, 0, 0, 1] as const;
  * Works without JavaScript: the form posts to the server action and the page renders the result.
  */
 export function WaitlistForm({ t, id, source }: Props) {
-  const [state, formAction, pending] = useActionState(joinWaitlist, initialWaitlistState);
   const params = useParams<{ lang?: string }>();
   const locale = params.lang === "en" ? "en" : "de";
+  // The permalink is where a submit without JavaScript lands: back at this form, not the page top.
+  const [state, formAction, pending] = useActionState(joinWaitlist, initialWaitlistState, `/${locale}#${id}`);
   const reduceMotion = useReducedMotion();
 
   // Controlled, so React's automatic form reset never wipes what the person typed.
   const [email, setEmail] = useState(state.email);
   // Client-side overrides of the server status, valid only until the next server response.
   const [local, setLocal] = useState<{ status: "invalid" | "idle"; forAttempt: number; n: number } | null>(null);
+  // Was the email field focused when the form was submitted (Enter)? Then refocusing it reads nothing.
+  const [submittedFromInput, setSubmittedFromInput] = useState(false);
 
   const status: WaitlistStatus | "submitting" = pending
     ? "submitting"
@@ -44,6 +47,9 @@ export function WaitlistForm({ t, id, source }: Props) {
       : state.status;
   const done = status === "success" || status === "already";
   const message = status === "invalid" ? t.invalid : status === "error" ? t.error : "";
+  // Screen readers hear an error once: by focus moving to the field (which reads aria-describedby),
+  // or, when focus cannot move because it is already there, through the status region.
+  const announcement = status === "error" || (status === "invalid" && submittedFromInput) ? message : "";
 
   const inputRef = useRef<HTMLInputElement>(null);
   const [formScope, animate] = useAnimate<HTMLFormElement>();
@@ -68,6 +74,7 @@ export function WaitlistForm({ t, id, source }: Props) {
       event.preventDefault();
       return;
     }
+    setSubmittedFromInput(document.activeElement === inputRef.current);
     const value = email.trim();
     if (!looksLikeEmail(value) || inputRef.current?.validity.typeMismatch) {
       event.preventDefault();
@@ -91,12 +98,17 @@ export function WaitlistForm({ t, id, source }: Props) {
         <div className="grid">
           {/* Always rendered, so the result is announced when it appears. */}
           <div role="status" className="col-start-1 row-start-1">
+            {announcement && (
+              <span key={`${status}-${state.attempt}-${local?.n ?? 0}`} className="sr-only">
+                {announcement}
+              </span>
+            )}
             <AnimatePresence initial={false}>
               {done && (
                 <motion.p
                   key="done"
-                  initial={{ opacity: 0, scale: reduceMotion ? 1 : 0.96, filter: reduceMotion ? "none" : "blur(4px)" }}
-                  animate={{ opacity: 1, scale: 1, filter: "none" }}
+                  initial={{ opacity: 0, scale: reduceMotion ? 1 : 0.96, filter: reduceMotion ? "blur(0px)" : "blur(4px)" }}
+                  animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
                   transition={{ duration: 0.3, ease: easeOut, delay: 0.1 }}
                   className="flex min-h-13 items-center gap-3 rounded-lg bg-correct-tint px-5 py-3 font-extrabold text-correct"
                 >
@@ -156,17 +168,17 @@ export function WaitlistForm({ t, id, source }: Props) {
                       onChange={(e) => onChange(e.target.value)}
                       aria-invalid={status === "invalid" || undefined}
                       aria-describedby={status === "invalid" ? `${msgId} ${hintId}` : hintId}
-                      className="peer h-13 w-full rounded-lg border-2 border-border-strong bg-surface px-4 pt-5 pb-1 text-base font-semibold text-ink transition-[border-color,box-shadow] duration-200 ease-out outline-none focus:border-accent focus:ring-4 focus:ring-accent/20 aria-invalid:border-mark-x aria-invalid:focus:ring-mark-x/20 motion-reduce:transition-none"
+                      className="peer h-13 w-full rounded-lg border-2 border-border-strong bg-surface px-4 pt-5 pb-1 text-base font-semibold text-ink transition-[border-color] duration-200 ease-out focus:border-accent focus:outline-2 focus:outline-offset-2 focus:outline-accent aria-invalid:border-mark-x motion-reduce:transition-none"
                     />
                     <label
                       htmlFor={id}
-                      className="pointer-events-none absolute top-3.5 left-4.5 origin-left text-base font-semibold text-ink-muted transition-[translate,scale] duration-200 ease-out peer-focus:-translate-y-2.5 peer-focus:scale-70 peer-focus:tracking-wide peer-focus:uppercase peer-not-placeholder-shown:-translate-y-2.5 peer-not-placeholder-shown:scale-70 peer-not-placeholder-shown:tracking-wide peer-not-placeholder-shown:uppercase motion-reduce:transition-none"
+                      className="pointer-events-none absolute top-3.5 left-4.5 origin-left text-base font-semibold text-ink-muted transition-[translate,scale,letter-spacing] duration-200 ease-out peer-focus:-translate-y-2.5 peer-focus:scale-70 peer-focus:tracking-wider peer-focus:uppercase peer-not-placeholder-shown:-translate-y-2.5 peer-not-placeholder-shown:scale-70 peer-not-placeholder-shown:tracking-wider peer-not-placeholder-shown:uppercase motion-reduce:transition-none"
                     >
                       {t.label}
                     </label>
                   </div>
-                  {/* Rendered from the start (empty), so screen readers announce the text when it appears. */}
-                  <p id={msgId} aria-live="polite" className="text-sm font-bold text-mark-x">
+                  {/* Visible error. Announced by focus or the status region above, so no aria-live here. */}
+                  <p id={msgId} className="text-sm font-bold text-mark-x">
                     {message && (
                       <motion.span
                         key={`${status}-${state.attempt}-${local?.n ?? 0}`}
@@ -184,7 +196,7 @@ export function WaitlistForm({ t, id, source }: Props) {
                 <button
                   type="submit"
                   aria-disabled={pending || undefined}
-                  className="relative inline-flex h-13 shrink-0 items-center justify-center rounded-lg bg-accent px-6 text-base font-extrabold whitespace-nowrap text-accent-ink shadow-lip transition-[translate,box-shadow] duration-150 ease-out outline-none focus-visible:ring-4 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-paper not-aria-disabled:active:translate-y-1 not-aria-disabled:active:shadow-none aria-disabled:cursor-progress sm:min-w-44"
+                  className="relative inline-flex h-13 shrink-0 items-center justify-center rounded-lg bg-accent px-6 text-base font-extrabold whitespace-nowrap text-accent-ink shadow-lip transition-[translate,box-shadow,background-color] duration-150 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent not-aria-disabled:hover:bg-pen not-aria-disabled:active:translate-y-1 not-aria-disabled:active:shadow-none aria-disabled:cursor-progress sm:min-w-44"
                 >
                   <span className={pending ? "invisible" : undefined}>{t.submit}</span>
                   {pending && (
@@ -202,7 +214,7 @@ export function WaitlistForm({ t, id, source }: Props) {
         <p id={hintId} className="mt-2.5 text-sm text-ink-muted">{t.hint}</p>
         <p className="mt-1 text-xs text-ink-muted">
           {privacyText}{privacyText && " "}
-          <Link href={`/${locale}/datenschutz`} className="underline underline-offset-2 hover:text-ink">
+          <Link href={`/${locale}/datenschutz`} className="rounded-sm underline underline-offset-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
             {privacyLink}
           </Link>
         </p>
