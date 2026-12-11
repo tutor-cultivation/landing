@@ -136,5 +136,174 @@
     "changelog": "Changelog",
     "imprint": "Impressum",
     "privacy": "Datenschutz"
+  },
+  "pages": {
+    "common": {
+      "home": "Gymi Mathe Startseite",
+      "backHome": "Zur Startseite",
+      "languageLabel": "Sprache",
+      "languages": {
+        "de": "Deutsch",
+        "en": "English"
+      },
+      "draft": "Entwurf",
+      "todo": "Noch ausfüllen",
+      "footerNav": "Fusszeile",
+      "llms": "llms.txt"
+    },
+    "og": {
+      "eyebrow": "Gymiprüfung Zürich · ZAP1 · 6. Klasse",
+      "titleStart": "Täglich Mathe üben für die",
+      "titleMark": "Gymiprüfung",
+      "note": "zehn ruhige Minuten am Tag",
+      "facts": [
+        "20 Prüfungen",
+        "179 Aufgaben",
+        "205 Fähigkeiten"
+      ]
+    },
+    "changelog": {
+      "metaTitle": "Was ist neu",
+      "metaDescription": "Was es Neues gibt bei Gymi Mathe, der Mathe-App für die Gymiprüfung im Kanton Zürich (ZAP1): jeder Meilenstein mit Datum.",
+      "eyebrow": "Changelog",
+      "title": "Was ist neu bei Gymi Mathe",
+      "lead": "Jeder Schritt auf dem Weg zur App, mit Datum. Ein Eintrag kommt erst dazu, wenn etwas wirklich fertig ist."
+    },
+    "impressum": {
+      "metaTitle": "Impressum",
+      "metaDescription": "Impressum von Gymi Mathe: wer für diese Website verantwortlich ist und wie Sie uns erreichen.",
+      "title": "Impressum",
+      "draftNote": "Diese Seite ist ein Entwurf. Die Felder mit «Noch ausfüllen» fehlen noch.",
+      "sections": [
+        {
+          "title": "Verantwortlich für diese Website",
+          "lines": [
+            {
+              "text": "Vor- und Nachname der verantwortlichen Person",
+              "todo": true
+            },
+            {
+              "text": "Postadresse (Strasse, PLZ, Ort)",
+              "todo": true
+            }
+          ]
+        },
+        {
+          "title": "Kontakt",
+          "lines": [
+            {
+              "text": "E-Mail-Adresse für Kontakt",
+              "todo": true
+            }
+          ]
+        },
+        {
+          "title": "Über Gymi Mathe",
+          "lines": [
+            {
+              "text": "Gymi Mathe wird von Studierenden der ETH Zürich entwickelt. Es ist kein offizielles Angebot der ETH Zürich oder der Bildungsdirektion des Kantons Zürich."
+            }
+          ]
+        }
+      ]
+    },
+    "datenschutz": {
+      "metaTitle": "Datenschutzerklärung",
+      "metaDescription": "Wie Gymi Mathe auf dieser Website mit Ihren Daten umgeht: E-Mail für die Warteliste, Hosting, Statistik ohne Cookies und Ihre Rechte nach dem Datenschutzgesetz (nDSG).",
+      "title": "Datenschutzerklärung",
+      "draftNote": "Diese Seite ist ein Entwurf. Die Felder mit «Noch ausfüllen» fehlen noch, und der Text wird vor dem Start noch geprüft.",
+      "sections": [
+        {
+          "title": "Wer verantwortlich ist",
+          "lines": [
+            {
+              "text": "Vor- und Nachname der verantwortlichen Person",
+              "todo": true
+            },
+            {
+              "text": "Postadresse (Strasse, PLZ, Ort)",
+              "todo": true
+            },
+            {
+              "text": "E-Mail-Adresse für Datenschutzanfragen",
+              "todo": true
+            }
+          ]
+        },
+        {
+          "title": "Die Warteliste",
+          "lines": [
+            {
+              "text": "Wenn Sie sich auf die Warteliste eintragen, speichern wir Ihre E-Mail-Adresse und den Zeitpunkt der Anmeldung."
+            },
+            {
+              "text": "Vollständige Liste der gespeicherten Felder bestätigen, sobald die Wartelisten-Tabelle fertig ist.",
+              "todo": true
+            },
+            {
+              "text": "Wir nutzen Ihre E-Mail-Adresse nur für eines: Ihnen zu schreiben, sobald die App für mehr Familien öffnet. Wir geben sie nicht weiter, verkaufen sie nicht und nutzen sie nicht für Werbung."
+            },
+            {
+              "text": "Wir löschen Ihre Adresse, wenn Sie das wünschen oder sobald wir sie für diesen Zweck nicht mehr brauchen."
+            },
+            {
+              "text": "Genaue Aufbewahrungsdauer",
+              "todo": true
+            }
+          ]
+        },
+        {
+          "title": "Wo die Daten liegen",
+          "lines": [
+            {
+              "text": "Die Einträge der Warteliste liegen bei Supabase (Supabase Inc.), die sie in unserem Auftrag bearbeitet."
+            },
+            {
+              "text": "Datenregion von Supabase und Garantien für die Übermittlung ins Ausland",
+              "todo": true
+            }
+          ]
+        },
+        {
+          "title": "Hosting",
+          "lines": [
+            {
+              "text": "Diese Website wird bei Vercel (Vercel Inc.) gehostet. Um die Seiten auszuliefern und zu schützen, bearbeitet Vercel technische Daten wie Ihre IP-Adresse und Ihren Browsertyp in Server-Logs."
+            },
+            {
+              "text": "Region von Vercel, Aufbewahrung der Logs und Garantien für die Übermittlung ins Ausland",
+              "todo": true
+            }
+          ]
+        },
+        {
+          "title": "Statistik ohne Cookies",
+          "lines": [
+            {
+              "text": "Wir zählen Seitenaufrufe mit Vercel Web Analytics. Es setzt keine Cookies, verfolgt Sie nicht über andere Websites und zeigt uns nur Gesamtzahlen."
+            }
+          ]
+        },
+        {
+          "title": "Kinder",
+          "lines": [
+            {
+              "text": "Diese Website richtet sich an Eltern. Wir fragen hier keine Daten über Kinder ab."
+            }
+          ]
+        },
+        {
+          "title": "Ihre Rechte",
+          "lines": [
+            {
+              "text": "Nach dem Bundesgesetz über den Datenschutz (nDSG) können Sie Auskunft über Ihre Daten verlangen, sie berichtigen oder löschen lassen und eine Kopie erhalten. Schreiben Sie dazu an die Kontaktadresse oben."
+            },
+            {
+              "text": "Sie können sich auch beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) beschweren."
+            }
+          ]
+        }
+      ]
+    }
   }
 }

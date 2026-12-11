@@ -136,5 +136,174 @@
     "changelog": "Changelog",
     "imprint": "Imprint",
     "privacy": "Privacy"
+  },
+  "pages": {
+    "common": {
+      "home": "Gymi Mathe home",
+      "backHome": "Back to the home page",
+      "languageLabel": "Language",
+      "languages": {
+        "de": "Deutsch",
+        "en": "English"
+      },
+      "draft": "Draft",
+      "todo": "To fill in",
+      "footerNav": "Footer",
+      "llms": "llms.txt"
+    },
+    "og": {
+      "eyebrow": "Zurich Gymi exam · ZAP1 · 6th grade",
+      "titleStart": "Daily math practice for the",
+      "titleMark": "Gymi exam",
+      "note": "ten calm minutes a day",
+      "facts": [
+        "20 past exams",
+        "179 tasks",
+        "205 skills"
+      ]
+    },
+    "changelog": {
+      "metaTitle": "Changelog",
+      "metaDescription": "What's new in Gymi Mathe, the math prep app for the Zurich Gymi exam (ZAP1): every milestone with its date.",
+      "eyebrow": "Changelog",
+      "title": "What's new in Gymi Mathe",
+      "lead": "Each step on the way to the app, with its date. We add an entry when something real is done."
+    },
+    "impressum": {
+      "metaTitle": "Imprint",
+      "metaDescription": "Imprint of Gymi Mathe: who is responsible for this website and how to reach us.",
+      "title": "Imprint",
+      "draftNote": "This page is a draft. The fields marked \"To fill in\" are still missing.",
+      "sections": [
+        {
+          "title": "Responsible for this website",
+          "lines": [
+            {
+              "text": "Full name of the responsible person",
+              "todo": true
+            },
+            {
+              "text": "Postal address (street, postcode, town)",
+              "todo": true
+            }
+          ]
+        },
+        {
+          "title": "Contact",
+          "lines": [
+            {
+              "text": "Contact email address",
+              "todo": true
+            }
+          ]
+        },
+        {
+          "title": "About Gymi Mathe",
+          "lines": [
+            {
+              "text": "Gymi Mathe is built by students of ETH Zurich. It is not an official service of ETH Zurich or of the Zurich education department (Bildungsdirektion)."
+            }
+          ]
+        }
+      ]
+    },
+    "datenschutz": {
+      "metaTitle": "Privacy policy",
+      "metaDescription": "How Gymi Mathe handles your data on this website: the waitlist email, hosting, cookieless analytics and your rights under the Swiss data protection act.",
+      "title": "Privacy policy",
+      "draftNote": "This page is a draft. The fields marked \"To fill in\" are still missing, and the text needs a final review before launch.",
+      "sections": [
+        {
+          "title": "Who is responsible",
+          "lines": [
+            {
+              "text": "Full name of the responsible person",
+              "todo": true
+            },
+            {
+              "text": "Postal address (street, postcode, town)",
+              "todo": true
+            },
+            {
+              "text": "Contact email address for privacy requests",
+              "todo": true
+            }
+          ]
+        },
+        {
+          "title": "The waitlist",
+          "lines": [
+            {
+              "text": "When you join the waitlist, we store your email address and the time you signed up."
+            },
+            {
+              "text": "Confirm the full list of stored fields once the waitlist table is final.",
+              "todo": true
+            },
+            {
+              "text": "We use your email for one thing: to tell you when the app opens to more families. We don't share it, sell it or use it for ads."
+            },
+            {
+              "text": "We delete your address when you ask us to, or once we no longer need it for this purpose."
+            },
+            {
+              "text": "Exact retention period",
+              "todo": true
+            }
+          ]
+        },
+        {
+          "title": "Where the data is stored",
+          "lines": [
+            {
+              "text": "Waitlist entries are stored with Supabase (Supabase Inc.), which processes them on our behalf."
+            },
+            {
+              "text": "Supabase data region and the safeguards for transfers abroad",
+              "todo": true
+            }
+          ]
+        },
+        {
+          "title": "Hosting",
+          "lines": [
+            {
+              "text": "This website is hosted by Vercel (Vercel Inc.). To deliver the pages and keep them secure, Vercel processes technical data such as your IP address and browser type in server logs."
+            },
+            {
+              "text": "Vercel region, log retention and the safeguards for transfers abroad",
+              "todo": true
+            }
+          ]
+        },
+        {
+          "title": "Analytics without cookies",
+          "lines": [
+            {
+              "text": "We count page visits with Vercel Web Analytics. It sets no cookies, does not follow you across websites and only shows us totals."
+            }
+          ]
+        },
+        {
+          "title": "Children",
+          "lines": [
+            {
+              "text": "This website is for parents. We don't ask for any data about children here."
+            }
+          ]
+        },
+        {
+          "title": "Your rights",
+          "lines": [
+            {
+              "text": "Under the Swiss Federal Act on Data Protection (nFADP) you can ask what data we hold about you, have it corrected or deleted, and receive a copy. Write to the contact address above."
+            },
+            {
+              "text": "You can also complain to the Federal Data Protection and Information Commissioner (FDPIC)."
+            }
+          ]
+        }
+      ]
+    }
   }
 }
