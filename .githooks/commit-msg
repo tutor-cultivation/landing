@@ -1,0 +1,30 @@
+#!/bin/sh
+# Enforce Conventional Commits 1.0.0: https://www.conventionalcommits.org/en/v1.0.0/
+subject=$(grep -v '^#' "$1" | sed '/^[[:space:]]*$/d' | head -n 1)
+
+# No AI co-author trailers (keeps Claude out of the contributor list).
+if grep -v '^#' "$1" | grep -Eiq '^co-authored-by:.*(claude|anthropic)'; then
+  echo "Commit message has a Claude/Anthropic Co-Authored-By trailer. Remove it." >&2
+  exit 1
+fi
+
+# Let git's own generated messages through.
+echo "$subject" | grep -Eq '^(Merge |Revert "|fixup! |squash! |amend! )' && exit 0
+
+types='feat|fix|build|chore|ci|docs|style|refactor|perf|test|revert'
+if echo "$subject" | grep -Eq "^($types)(\([a-z0-9._/-]+\))?!?: [^ ].*"; then
+  exit 0
+fi
+
+cat >&2 <<MSG
+Commit message does not follow Conventional Commits:
+  "$subject"
+
+Format:  <type>(<optional scope>): <description>
+Types:   feat, fix, build, chore, ci, docs, style, refactor, perf, test, revert
+Examples:
+  feat(quiz): add timer to lesson quiz
+  fix(auth): keep user signed in after app restart
+  feat(api)!: rename lessons table   (! = breaking change)
+MSG
+exit 1

@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  @keyframes marquee {
+  from {
+    transform: translateX(0);
+    }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+    }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+}
+
+/*
+ * Gymi Mathe design tokens: the "Notebook" direction (founder pick, 2026-12-11).
+ * Same names and values as ../mobile/src/global.css. Use them as Tailwind classes:
+ * bg-paper text-ink text-ink-muted bg-accent text-accent-ink border-border-strong bg-highlighter ...
+ * The shadcn variables below map onto these tokens; do not add raw colours in components.
+ */
+@theme {
+  --color-paper: #FBFAF6;
+  --color-grid: #E4E9F1;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F2F2EE;
+  --color-ink: #1C2333;
+  --color-ink-muted: #565D6B;
+  --color-line: #DFE1E6;            /* decorative edges ("border" in mobile; renamed to avoid the shadcn clash) */
+  --color-border-strong: #6A707C;
+  --color-pencil: #9AA0AA;
+  --color-accent-ink: #FFFFFF;
+  --color-accent-lip: #172E7E;
+  --color-accent-tint: #E9EEFC;
+  --color-pen: #2B4FCF;
+  --color-highlighter: #FFE45C;
+  --color-correct: #1B7044;
+  --color-correct-tint: #E4F1E8;
+  --color-correct-lip: #11502F;
+  --color-mark-x: #C23B2A;
+  --color-unit-1: #2E62C9;
+  --color-unit-2: #0E7F7A;
+  --color-unit-3: #A63D82;
+  --color-unit-4: #C25A12;
+  --color-unit-5: #2F7D3B;
+  --color-unit-6: #6E4BC2;
+  --color-unit-7: #8F6A00;
+  --color-unit-8: #475670;
+  --color-unit-9: #87553A;
+
+  --font-ui: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-caveat), cursive;  /* teacher's pen notes only, never controls */
+
+  --shadow-lip: 0 4px 0 var(--color-accent-lip);
+  --shadow-lip-line: 0 4px 0 var(--color-line);
+  --shadow-offset: 6px 6px 0 var(--color-ink);
+}
+
+:root {
+  --background: #FBFAF6;
+  --foreground: #1C2333;
+  --card: #FFFFFF;
+  --card-foreground: #1C2333;
+  --popover: #FFFFFF;
+  --popover-foreground: #1C2333;
+  --primary: #2445B3;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F2F2EE;
+  --secondary-foreground: #1C2333;
+  --muted: #F2F2EE;
+  --muted-foreground: #565D6B;
+  --accent: #2445B3;
+  --accent-foreground: #FFFFFF;
+  --destructive: #C23B2A;
+  --border: #DFE1E6;
+  --input: #6A707C;
+  --ring: #2445B3;
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+/* 5 mm squared-paper background */
+@utility bg-squared {
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: -1px -1px;
+}

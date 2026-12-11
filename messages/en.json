@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "Gymi Mathe: daily math practice for the Zurich Gymi exam (ZAP)",
+    "description": "Short daily lessons for the math part of the ZAP1 Gymiprüfung, built on all 20 past exams since 2007. Hints that ask, not tell. Free during the beta.",
+    "ogAlt": "Gymi Mathe: math prep for the Zurich Gymi exam"
+  },
+  "nav": {
+    "how": "How it works",
+    "why": "Why it works",
+    "faq": "FAQ",
+    "cta": "Join the waitlist",
+    "skip": "Skip to content",
+    "language": "Language",
+    "home": "Gymi Mathe home"
+  },
+  "hero": {
+    "eyebrow": "For the Zurich Gymi exam (ZAP1) · 6th grade math",
+    "titleStart": "Gymi math prep your child will",
+    "titleMark": "actually open.",
+    "rotatePrefix": "Ten calm minutes a day for",
+    "rotateWords": ["fractions.", "word problems.", "speed and time.", "geometry.", "the whole ZAP."],
+    "lead": "Built on every ZAP1 math exam since 2007, with hints that ask instead of tell.",
+    "noteTask": "an exam-style task ↘",
+    "noteSteps": "↑ explains every step",
+    "phoneLabel": "App preview: an exam-style fraction question, answered correctly, with a step-by-step explanation.",
+    "phone": {
+      "topic": "Fractions · exam style",
+      "question": "What is ¾ of 2 h 40 min, in minutes?",
+      "options": ["100 min", "120 min", "140 min"],
+      "correctIndex": 1,
+      "correct": "Correct!",
+      "explanation": "2 h 40 min = 160 min. 160 : 4 = 40, and 40 · 3 = 120.",
+      "why": "Why?",
+      "continue": "Continue"
+    }
+  },
+  "waitlist": {
+    "label": "Parent email",
+    "submit": "Join the waitlist",
+    "submitting": "Joining…",
+    "hint": "Free during the beta. One email when it opens, no spam.",
+    "success": "You're on the list. We'll email you when the app opens.",
+    "already": "This email is already on the list. We'll be in touch.",
+    "invalid": "Please enter a valid email address.",
+    "error": "That didn't work. Please try again in a moment.",
+    "privacy": "We only use your email to tell you when the app opens. Privacy policy",
+    "honeypot": "Leave this field empty"
+  },
+  "proof": {
+    "label": "Covers every topic of the ZAP1 math exam",
+    "topics": ["Fractions", "Speed and time", "Proportions", "Units and measures", "Area and perimeter", "Cube nets", "Mental arithmetic", "Word problems", "Loci and constructions", "Data and averages", "Number puzzles", "Working backwards"],
+    "eth": "Founded by an ETH Zurich computer science student"
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "A little every day beats cramming in February",
+    "lead": "Your child follows one path through all of ZAP1 math. Each day is short, and no time goes to topics they already know.",
+    "steps": [
+      { "title": "One short lesson a day", "body": "About ten minutes. One task per screen, instant feedback, and a clear end." },
+      { "title": "Stuck? Gymi asks a question", "body": "Hints come one at a time and point to the next step, like a good tutor. The answer comes last." },
+      { "title": "Practise like it's exam day", "body": "Timed mock exams in the ZAP format, with a countdown to the exam date." }
+    ]
+  },
+  "features": {
+    "eyebrow": "What's inside",
+    "title": "Made for the ZAP, not for a US curriculum",
+    "exam": { "title": "Every task type since 2007", "body": "All 25 recurring task types from the last 20 ZAP1 exams, rebuilt as exercises with fresh numbers.", "samples": ["Trees along a road, one every 8 m…", "⅗ of the pretzels, then 3⁄7 of the rest…"], "sampleLabels": ["Fence posts", "Fractions of the rest"] },
+    "hints": { "title": "Hints, then \"Why?\"", "body": "After every answer, your child can ask why.", "bubble": "What do you get if you split 160 minutes into 4 equal parts?" },
+    "mistakes": { "title": "Mistakes come back", "body": "Wrong answers return a few days later until they stick.", "badge": "3 of 4 fixed today" },
+    "path": { "title": "One path through all of ZAP1", "body": "From fractions to cube nets, in an order that builds up." },
+    "free": { "title": "Free. No ads.", "body": "No gems, no hearts that block practice, no ads.", "price": "CHF 0" }
+  },
+  "stats": {
+    "eyebrow": "Built on the real exam",
+    "title": "We studied every ZAP1 math exam since 2007",
+    "lead": "So your child practises what actually comes up.",
+    "exams": "past exams analysed",
+    "tasks": "exam tasks broken down",
+    "skills": "skills mapped",
+    "taskTypes": "recurring task types"
+  },
+  "why": {
+    "eyebrow": "Why it works",
+    "title": "Grounded in how children learn",
+    "lead": "Every design choice comes from learning research, not from what keeps kids scrolling.",
+    "items": [
+      { "title": "Recall, not rereading", "body": "Solving a task makes it stick better than reading a solution." },
+      { "title": "Spaced repetition", "body": "Topics come back just before they fade, timed to the exam date." },
+      { "title": "Support that fades", "body": "Worked examples first, then less help, until your child solves it alone." },
+      { "title": "Questions, not answers", "body": "Socratic hints make your child think through the next step." }
+    ]
+  },
+  "testimonials": {
+    "eyebrow": "From families",
+    "title": "What parents say"
+  },
+  "compare": {
+    "eyebrow": "Compare",
+    "title": "Daily practice, without the tutoring bill",
+    "columns": ["Gymi Mathe", "Private tutoring", "Book of past exams"],
+    "rows": [
+      { "label": "Cost", "values": ["Free during the beta", "CHF 80–120 per hour", "About CHF 30"] },
+      { "label": "Practice every day", "values": ["yes", "Once a week", "yes"] },
+      { "label": "Instant feedback", "values": ["yes", "yes", "Answer key only"] },
+      { "label": "Hints, step by step", "values": ["yes", "yes", "no"] },
+      { "label": "Focuses on weak topics", "values": ["yes", "yes", "no"] }
+    ],
+    "yes": "Yes",
+    "no": "No"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions parents ask",
+    "items": [
+      { "q": "Which exam does Gymi Mathe prepare for?", "a": "The math part of the ZAP1, the central entrance exam for the Langzeitgymnasium in the canton of Zurich, taken in 6th grade." },
+      { "q": "What does it cost?", "a": "Nothing. Gymi Mathe is free during the beta, with no ads and no in-app purchases." },
+      { "q": "When can my child start?", "a": "We are testing with a small group of families now. Join the waitlist and we will email you when the app opens to more families." },
+      { "q": "Does it replace a tutor or a prep course?", "a": "It gives your child daily practice with feedback between lessons. Some families use it on its own, others alongside a course." },
+      { "q": "Which devices does it run on?", "a": "iPhone and iPad first. Android follows." },
+      { "q": "What happens to my child's data?", "a": "We store only what the app needs to adapt the practice. No ads, and we never sell data." }
+    ]
+  },
+  "founder": {
+    "eyebrow": "Who builds this",
+    "quote": "I tutored more than 20 students in math and science over eight years. What helped most was never the answer. It was the right question at the right moment, and the patience to let them find the next step themselves. Gymi Mathe puts that into an app, so every child preparing for the Gymi can have it, every day.",
+    "name": "Thösam Norlha-Tsang",
+    "role": "Founder · MSc Computer Science, ETH Zurich"
+  },
+  "final": {
+    "note": "almost ready!",
+    "title": "Be the first to try Gymi Mathe",
+    "lead": "We're opening to more families before the ZAP in March 2027."
+  },
+  "footer": {
+    "rights": "© 2026 Gymi Mathe · Zurich",
+    "changelog": "Changelog",
+    "imprint": "Imprint",
+    "privacy": "Privacy"
+  }
+}

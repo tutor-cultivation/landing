@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "Gymi Mathe: täglich üben für die Gymiprüfung Mathe (ZAP)",
+    "description": "Kurze tägliche Lektionen für den Mathe-Teil der ZAP1 Gymiprüfung, aufgebaut auf allen 20 Prüfungen seit 2007. Hinweise, die fragen statt vorsagen. Während der Beta kostenlos.",
+    "ogAlt": "Gymi Mathe: Mathe-Vorbereitung für die Gymiprüfung im Kanton Zürich"
+  },
+  "nav": {
+    "how": "So funktioniert's",
+    "why": "Warum es wirkt",
+    "faq": "Fragen",
+    "cta": "Auf die Warteliste",
+    "skip": "Zum Inhalt springen",
+    "language": "Sprache",
+    "home": "Gymi Mathe Startseite"
+  },
+  "hero": {
+    "eyebrow": "Für die Gymiprüfung im Kanton Zürich (ZAP1) · Mathe 6. Klasse",
+    "titleStart": "Gymi-Vorbereitung, die Ihr Kind",
+    "titleMark": "gerne öffnet.",
+    "rotatePrefix": "Zehn ruhige Minuten am Tag für",
+    "rotateWords": ["Brüche.", "Textaufgaben.", "Tempo und Zeit.", "Geometrie.", "die ganze ZAP."],
+    "lead": "Aufgebaut auf jeder ZAP1-Matheprüfung seit 2007, mit Hinweisen, die fragen statt vorsagen.",
+    "noteTask": "eine Aufgabe wie an der Prüfung ↘",
+    "noteSteps": "↑ erklärt jeden Schritt",
+    "phoneLabel": "Vorschau der App: eine Bruchaufgabe im Prüfungsstil, richtig gelöst, mit Erklärung Schritt für Schritt.",
+    "phone": {
+      "topic": "Brüche · Prüfungsstil",
+      "question": "Wie viele Minuten sind ¾ von 2 h 40 min?",
+      "options": ["100 min", "120 min", "140 min"],
+      "correctIndex": 1,
+      "correct": "Richtig!",
+      "explanation": "2 h 40 min = 160 min. 160 : 4 = 40, und 40 · 3 = 120.",
+      "why": "Warum?",
+      "continue": "Weiter"
+    }
+  },
+  "waitlist": {
+    "label": "E-Mail der Eltern",
+    "submit": "Auf die Warteliste",
+    "submitting": "Wird eingetragen…",
+    "hint": "Während der Beta kostenlos. Eine E-Mail, wenn es losgeht, kein Spam.",
+    "success": "Sie sind auf der Liste. Wir melden uns, sobald die App startet.",
+    "already": "Diese E-Mail ist schon auf der Liste. Wir melden uns.",
+    "invalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "error": "Das hat nicht geklappt. Bitte versuchen Sie es gleich noch einmal.",
+    "privacy": "Wir nutzen Ihre E-Mail nur, um Ihnen den Start der App mitzuteilen. Datenschutz",
+    "honeypot": "Dieses Feld leer lassen"
+  },
+  "proof": {
+    "label": "Deckt alle Themen der ZAP1-Matheprüfung ab",
+    "topics": ["Brüche", "Tempo und Zeit", "Proportionalität", "Grössen und Masse", "Fläche und Umfang", "Würfelnetze", "Kopfrechnen", "Textaufgaben", "Ortslinien und Konstruktionen", "Daten und Durchschnitt", "Zahlenrätsel", "Rückwärtsrechnen"],
+    "eth": "Gegründet von einem Informatik-Studenten der ETH Zürich"
+  },
+  "how": {
+    "eyebrow": "So funktioniert's",
+    "title": "Jeden Tag ein bisschen statt Büffeln im Februar",
+    "lead": "Ihr Kind folgt einem Pfad durch die ganze ZAP1-Mathematik. Jeder Tag ist kurz, und keine Zeit geht an Themen, die es schon kann.",
+    "steps": [
+      { "title": "Eine kurze Lektion pro Tag", "body": "Etwa zehn Minuten. Eine Aufgabe pro Bildschirm, sofortige Rückmeldung und ein klares Ende." },
+      { "title": "Steckt es fest, fragt Gymi nach", "body": "Hinweise kommen einzeln und zeigen den nächsten Schritt, wie bei einer guten Nachhilfe. Die Lösung kommt zuletzt." },
+      { "title": "Üben wie am Prüfungstag", "body": "Probeprüfungen mit Zeitlimit im ZAP-Format, mit Countdown bis zum Prüfungstag." }
+    ]
+  },
+  "features": {
+    "eyebrow": "Was drin ist",
+    "title": "Gemacht für die ZAP, nicht für einen US-Lehrplan",
+    "exam": { "title": "Jeder Aufgabentyp seit 2007", "body": "Alle 25 wiederkehrenden Aufgabentypen der letzten 20 ZAP1-Prüfungen, neu gebaut als Übungen mit frischen Zahlen.", "samples": ["Bäume entlang einer Strasse, alle 8 m…", "⅗ der Brezeln, dann 3⁄7 vom Rest…"], "sampleLabels": ["Zaunpfähle", "Bruchteile vom Rest"] },
+    "hints": { "title": "Hinweise, dann «Warum?»", "body": "Nach jeder Antwort kann Ihr Kind nachfragen, warum.", "bubble": "Was erhältst du, wenn du 160 Minuten in 4 gleiche Teile teilst?" },
+    "mistakes": { "title": "Fehler kommen wieder", "body": "Falsche Antworten kommen ein paar Tage später zurück, bis sie sitzen.", "badge": "Heute 3 von 4 behoben" },
+    "path": { "title": "Ein Pfad durch die ganze ZAP1", "body": "Von Brüchen bis Würfelnetzen, in einer Reihenfolge, die aufbaut." },
+    "free": { "title": "Kostenlos. Ohne Werbung.", "body": "Keine Edelsteine, keine Herzen, die das Üben sperren, keine Werbung.", "price": "Fr. 0" }
+  },
+  "stats": {
+    "eyebrow": "Aufgebaut auf der echten Prüfung",
+    "title": "Wir haben jede ZAP1-Matheprüfung seit 2007 analysiert",
+    "lead": "Damit Ihr Kind übt, was wirklich drankommt.",
+    "exams": "Prüfungen analysiert",
+    "tasks": "Prüfungsaufgaben zerlegt",
+    "skills": "Fähigkeiten erfasst",
+    "taskTypes": "wiederkehrende Aufgabentypen"
+  },
+  "why": {
+    "eyebrow": "Warum es wirkt",
+    "title": "Darauf gebaut, wie Kinder lernen",
+    "lead": "Jede Entscheidung stützt sich auf Lernforschung, nicht darauf, was Kinder am Bildschirm hält.",
+    "items": [
+      { "title": "Abrufen statt nachlesen", "body": "Eine Aufgabe selbst lösen bleibt besser hängen als eine Lösung lesen." },
+      { "title": "Verteiltes Wiederholen", "body": "Themen kommen zurück, kurz bevor sie verblassen, abgestimmt auf den Prüfungstag." },
+      { "title": "Hilfe, die abnimmt", "body": "Zuerst Beispiele, dann weniger Hilfe, bis Ihr Kind es allein löst." },
+      { "title": "Fragen statt Lösungen", "body": "Sokratische Hinweise lassen Ihr Kind den nächsten Schritt selbst durchdenken." }
+    ]
+  },
+  "testimonials": {
+    "eyebrow": "Von Familien",
+    "title": "Was Eltern sagen"
+  },
+  "compare": {
+    "eyebrow": "Vergleich",
+    "title": "Täglich üben, ohne Nachhilfe-Rechnung",
+    "columns": ["Gymi Mathe", "Private Nachhilfe", "Buch mit alten Prüfungen"],
+    "rows": [
+      { "label": "Kosten", "values": ["Kostenlos während der Beta", "Fr. 80–120 pro Stunde", "Etwa Fr. 30"] },
+      { "label": "Jeden Tag üben", "values": ["yes", "Einmal pro Woche", "yes"] },
+      { "label": "Sofortige Rückmeldung", "values": ["yes", "yes", "Nur Lösungsblatt"] },
+      { "label": "Hinweise Schritt für Schritt", "values": ["yes", "yes", "no"] },
+      { "label": "Fokus auf schwache Themen", "values": ["yes", "yes", "no"] }
+    ],
+    "yes": "Ja",
+    "no": "Nein"
+  },
+  "faq": {
+    "eyebrow": "Fragen",
+    "title": "Was Eltern fragen",
+    "items": [
+      { "q": "Auf welche Prüfung bereitet Gymi Mathe vor?", "a": "Auf den Mathe-Teil der ZAP1, der zentralen Aufnahmeprüfung für das Langzeitgymnasium im Kanton Zürich in der 6. Klasse." },
+      { "q": "Was kostet es?", "a": "Nichts. Gymi Mathe ist während der Beta kostenlos, ohne Werbung und ohne In-App-Käufe." },
+      { "q": "Wann kann mein Kind anfangen?", "a": "Wir testen gerade mit einer kleinen Gruppe von Familien. Tragen Sie sich auf die Warteliste ein, dann schreiben wir Ihnen, sobald die App für mehr Familien öffnet." },
+      { "q": "Ersetzt es Nachhilfe oder einen Vorbereitungskurs?", "a": "Es gibt Ihrem Kind tägliche Übung mit Rückmeldung zwischen den Stunden. Manche Familien nutzen es allein, andere zusätzlich zu einem Kurs." },
+      { "q": "Auf welchen Geräten läuft es?", "a": "Zuerst auf iPhone und iPad. Android folgt." },
+      { "q": "Was passiert mit den Daten meines Kindes?", "a": "Wir speichern nur, was die App braucht, um das Üben anzupassen. Keine Werbung, und wir verkaufen nie Daten." }
+    ]
+  },
+  "founder": {
+    "eyebrow": "Wer dahintersteht",
+    "quote": "Ich habe über acht Jahre mehr als 20 Schülerinnen und Schüler in Mathe und Naturwissenschaften unterrichtet. Am meisten geholfen hat nie die Lösung. Es war die richtige Frage im richtigen Moment, und die Geduld, sie den nächsten Schritt selbst finden zu lassen. Gymi Mathe bringt das in eine App, damit jedes Kind, das sich auf das Gymi vorbereitet, das jeden Tag haben kann.",
+    "name": "Thösam Norlha-Tsang",
+    "role": "Gründer · MSc Informatik, ETH Zürich"
+  },
+  "final": {
+    "note": "fast bereit!",
+    "title": "Gymi Mathe als Erste ausprobieren",
+    "lead": "Wir öffnen die App vor der ZAP im März 2027 für mehr Familien."
+  },
+  "footer": {
+    "rights": "© 2026 Gymi Mathe · Zürich",
+    "changelog": "Changelog",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz"
+  }
+}
