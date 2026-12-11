@@ -18,7 +18,7 @@ const DOTS = [
 
 export function Proof({ t }: { t: Dictionary["proof"] }) {
   return (
-    <section aria-labelledby="proof-label" className="border-y border-line bg-paper py-9">
+    <section className="border-y border-line bg-paper py-9">
       <p id="proof-label" className="px-4 text-center text-sm font-bold text-ink-muted">
         {t.label}
       </p>
@@ -34,15 +34,15 @@ export function Proof({ t }: { t: Dictionary["proof"] }) {
           {t.topics.map((topic, i) => (
             <li
               key={topic}
-              className="flex items-center gap-2.5 rounded-full border-[1.5px] border-line bg-surface px-4 py-2 text-[0.9375rem] font-bold whitespace-nowrap"
+              className="flex items-center gap-2.5 rounded-full border-[1.5px] border-line bg-surface px-4 py-2 text-ui font-bold whitespace-nowrap"
             >
-              <span aria-hidden="true" className={`size-2.5 shrink-0 rounded-[3px] ${DOTS[i % DOTS.length]}`} />
+              <span aria-hidden="true" className={`size-2.5 shrink-0 rounded-xs ${DOTS[i % DOTS.length]}`} />
               {topic}
             </li>
           ))}
         </ul>
       </Marquee>
-      <p className="mx-auto mt-6 flex w-fit max-w-[calc(100%-2rem)] items-center gap-2.5 rounded-control bg-surface-2 px-4 py-2 text-[0.9375rem] font-bold text-pretty">
+      <p className="mx-auto mt-6 flex w-fit max-w-[calc(100%-2rem)] items-center gap-2.5 rounded-control bg-surface-2 px-4 py-2 text-ui font-bold text-pretty">
         <GraduationCap aria-hidden="true" className="size-5 shrink-0 text-accent" strokeWidth={2.25} />
         {t.eth}
       </p>

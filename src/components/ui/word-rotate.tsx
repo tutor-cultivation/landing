@@ -18,7 +18,7 @@ interface WordRotateProps {
 /**
  * Magic UI word-rotate, adapted: renders inline (not a heading), reserves the width of
  * the longest word so nothing reflows, can stop on the last word and pause, and under
- * prefers-reduced-motion shows the last word without moving.
+ * prefers-reduced-motion stays on the first word (same as the server HTML, so no hydration mismatch).
  * Decorative: give the surrounding text a static screen-reader version.
  */
 export function WordRotate({
@@ -31,7 +31,7 @@ export function WordRotate({
   const [index, setIndex] = useState(0)
   const reduce = useReducedMotion()
   const last = words.length - 1
-  const shown = reduce ? last : index
+  const shown = index
 
   useEffect(() => {
     if (paused || reduce || (!loop && index >= last)) return
@@ -56,11 +56,12 @@ export function WordRotate({
         <motion.span
           key={words[shown]}
           className="col-start-1 row-start-1 whitespace-nowrap"
-          initial={reduce ? { opacity: 0 } : { opacity: 0, y: "0.35em", filter: "blur(4px)" }}
-          animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={{ opacity: 0, y: "0.35em", filter: "blur(4px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           exit={{
             opacity: 0,
-            ...(reduce ? {} : { y: "-0.35em", filter: "blur(4px)" }),
+            y: "-0.35em",
+            filter: "blur(4px)",
             transition: { duration: 0.15, ease: "easeOut" },
           }}
           transition={{ duration: 0.3, ease: "easeOut" }}

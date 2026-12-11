@@ -33,7 +33,7 @@ export function Section({
   )
 }
 
-export const eyebrowClass = "text-sm font-bold tracking-[0.06em] text-accent uppercase"
+export const eyebrowClass = "text-sm font-bold tracking-label text-accent uppercase"
 
 /** Eyebrow, h2 and lead of a section, centred, fading in on scroll. */
 export function SectionHeading({
@@ -67,5 +67,8 @@ export const lipButtonClass = cn(
   "[-webkit-tap-highlight-color:transparent]"
 )
 
-/** Surface card used by steps, bento, stats and science items. */
+/** Surface card used by steps, bento, stats, research items and testimonials. */
 export const cardClass = "rounded-lg border-[1.5px] border-line bg-surface shadow-lip-line"
+
+/** Title inside a card. */
+export const cardTitleClass = "text-xl leading-tight font-black tracking-heading text-balance"

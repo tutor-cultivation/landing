@@ -3,8 +3,8 @@
     "mainNav": "Main",
     "footerNav": "About and legal",
     "languages": { "de": { "short": "DE", "name": "Deutsch" }, "en": { "short": "EN", "name": "English" } },
-    "pauseAnimation": "Pause the app preview",
-    "playAnimation": "Play the app preview",
+    "pauseAnimation": "Pause animations",
+    "playAnimation": "Play animations",
     "compareCriterion": "Criterion",
     "llmsTxt": "llms.txt"
   },

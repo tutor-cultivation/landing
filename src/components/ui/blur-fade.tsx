@@ -48,12 +48,13 @@ export function BlurFade({
   const axis = direction === "left" || direction === "right" ? "x" : "y"
   const from = direction === "right" || direction === "down" ? -offset : offset
 
-  const variants: Variants = reduce
-    ? { hidden: { opacity: 0 }, visible: { opacity: 1 } }
-    : {
-        hidden: { [axis]: from, opacity: 0, filter: `blur(${blur})` },
-        visible: { [axis]: 0, opacity: 1, filter: "blur(0px)" },
-      }
+  // Same variants on server and client (no hydration mismatch). Under reduced motion the
+  // travel and blur resolve instantly while still invisible, so only the opacity fade shows.
+  const variants: Variants = {
+    hidden: { [axis]: from, opacity: 0, filter: `blur(${blur})` },
+    visible: { [axis]: 0, opacity: 1, filter: "blur(0px)" },
+  }
+  const fade = { delay, duration, ease: "easeOut" as const }
 
   return (
     <motion.div
@@ -62,7 +63,7 @@ export function BlurFade({
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
       variants={variants}
-      transition={{ delay, duration, ease: "easeOut" }}
+      transition={reduce ? { ...fade, [axis]: { duration: 0 }, filter: { duration: 0 } } : fade}
       className={className}
       {...props}
     >

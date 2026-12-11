@@ -56,7 +56,7 @@ export function PhoneDemo({ t, label }: { t: Dictionary["hero"]["phone"]; label:
           </div>
 
           <div className="px-4 pt-6 pb-2.5">
-            <p className="text-[0.6875rem] font-bold tracking-[0.05em] text-ink-muted uppercase">{t.topic}</p>
+            <p className="text-xs font-bold tracking-label text-ink-muted uppercase">{t.topic}</p>
             <p className="mt-2 text-lg leading-snug font-extrabold text-balance">{t.question}</p>
           </div>
 
@@ -90,12 +90,12 @@ export function PhoneDemo({ t, label }: { t: Dictionary["hero"]["phone"]; label:
               <Check className="size-5 shrink-0" strokeWidth={3} />
               {t.correct}
             </p>
-            <p className="mt-1 mb-3 text-[0.8125rem] leading-snug text-ink">{t.explanation}</p>
+            <p className="mt-1 mb-3 text-sm leading-snug text-ink">{t.explanation}</p>
             <div className="flex gap-2">
-              <span className="grid h-10 flex-[0.6] place-items-center rounded-control border-2 border-correct bg-surface text-[0.9375rem] font-extrabold text-correct shadow-lip-correct">
+              <span className="grid h-10 flex-[0.6] place-items-center rounded-control border-2 border-correct bg-surface text-ui font-extrabold text-correct shadow-lip-correct">
                 {t.why}
               </span>
-              <span className="grid h-10 flex-1 place-items-center rounded-control bg-correct text-[0.9375rem] font-extrabold text-accent-ink shadow-lip-correct">
+              <span className="grid h-10 flex-1 place-items-center rounded-control bg-correct text-ui font-extrabold text-accent-ink shadow-lip-correct">
                 {t.continue}
               </span>
             </div>

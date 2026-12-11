@@ -3,7 +3,9 @@ import { NumberTicker } from "@/components/ui/number-ticker"
 import type { Dictionary } from "@/i18n/dictionaries"
 import { site } from "@/lib/site"
 
-import { Container, Section, SectionHeading } from "./primitives"
+import { cn } from "@/lib/utils"
+
+import { cardClass, Container, Section, SectionHeading } from "./primitives"
 
 export function Stats({ t }: { t: Dictionary["stats"] }) {
   const items = [
@@ -22,12 +24,12 @@ export function Stats({ t }: { t: Dictionary["stats"] }) {
               <BlurFade
                 inView
                 delay={i * 0.1}
-                className="h-full rounded-lg border-[1.5px] border-line bg-surface px-3 py-7 text-center"
+                className={cn(cardClass, "h-full px-3 py-7 text-center")}
               >
                 <NumberTicker
                   value={item.value}
                   delay={0.1 + i * 0.1}
-                  className="text-[clamp(2.5rem,1.8rem+2.6vw,3.75rem)] leading-none font-black tracking-[-0.02em] text-accent"
+                  className="text-stat text-accent"
                 />
                 <span className="mt-2.5 block font-bold text-balance text-ink-muted">{item.label}</span>
               </BlurFade>

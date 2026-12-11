@@ -4,7 +4,7 @@ import { BlurFade } from "@/components/ui/blur-fade"
 import type { Dictionary } from "@/i18n/dictionaries"
 import { cn } from "@/lib/utils"
 
-import { cardClass, Container, Section, SectionHeading } from "./primitives"
+import { cardClass, cardTitleClass, Container, Section, SectionHeading } from "./primitives"
 
 function Card({
   title,
@@ -21,7 +21,7 @@ function Card({
 }) {
   return (
     <BlurFade inView delay={delay} className={cn(cardClass, "flex flex-col p-7", className)}>
-      <h3 className="text-xl leading-tight font-black tracking-[-0.01em] text-balance">{title}</h3>
+      <h3 className={cardTitleClass}>{title}</h3>
       <p className="mt-2 text-pretty text-ink-muted">{body}</p>
       <div className="mt-auto pt-6">{children}</div>
     </BlurFade>
@@ -40,11 +40,11 @@ export function Features({ t }: { t: Dictionary["features"] }) {
                 <div
                   key={sample}
                   className={cn(
-                    "rounded-[0.625rem] border-[1.5px] border-line bg-surface px-4 py-3 font-hand text-[1.375rem] leading-tight text-pen",
+                    "rounded-sm border-[1.5px] border-line bg-surface px-4 py-3 font-hand text-hand-sm text-pen",
                     i % 2 === 0 ? "-rotate-[1.5deg]" : "rotate-[1.5deg]"
                   )}
                 >
-                  <span className="block font-ui text-[0.6875rem] font-extrabold tracking-[0.06em] text-ink-muted uppercase">
+                  <span className="block font-ui text-xs font-extrabold tracking-label text-ink-muted uppercase">
                     {t.exam.sampleLabels[i]}
                   </span>
                   {sample}
@@ -54,7 +54,7 @@ export function Features({ t }: { t: Dictionary["features"] }) {
           </Card>
 
           <Card title={t.hints.title} body={t.hints.body} className="lg:col-span-2" delay={0.1}>
-            <p className="inline-block rounded-[0.875rem_0.875rem_0.875rem_0.25rem] bg-accent-tint px-3.5 py-2.5 text-[0.9375rem] font-semibold text-pretty">
+            <p className="inline-block rounded-control rounded-es-xs bg-accent-tint px-3.5 py-2.5 text-ui font-semibold text-pretty">
               {t.hints.bubble}
             </p>
           </Card>
@@ -74,7 +74,7 @@ export function Features({ t }: { t: Dictionary["features"] }) {
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-correct text-accent-ink shadow-node">
                 <Check className="size-5" strokeWidth={3} />
               </span>
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-lg font-black text-accent-ink shadow-node outline-4 outline-accent-tint motion-safe:animate-ring-pulse">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-lg font-black text-accent-ink shadow-node outline-4 outline-accent-tint">
                 3
               </span>
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-line text-ink-muted">
@@ -83,8 +83,8 @@ export function Features({ t }: { t: Dictionary["features"] }) {
             </div>
           </Card>
 
-          <Card title={t.free.title} body={t.free.body} className="md:col-span-2 lg:col-span-2" delay={0.2}>
-            <p className="text-6xl leading-none font-black tracking-[-0.02em] text-accent">{t.free.price}</p>
+          <Card title={t.free.title} body={t.free.body} className="lg:col-span-2" delay={0.2}>
+            <p className="text-6xl leading-none font-black tracking-display text-accent">{t.free.price}</p>
           </Card>
         </div>
       </Container>

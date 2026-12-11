@@ -3,8 +3,6 @@
 import { useEffect, useRef, type ComponentPropsWithoutRef } from "react"
 import { useInView, useMotionValue, useSpring } from "motion/react"
 
-import { cn } from "@/lib/utils"
-
 interface NumberTickerProps extends ComponentPropsWithoutRef<"span"> {
   value: number
   startValue?: number
@@ -54,8 +52,9 @@ export function NumberTicker({
     [springValue]
   )
 
+  // Concatenated, not cn(): tailwind-merge would drop custom size tokens like text-stat next to a text colour.
   return (
-    <span ref={ref} className={cn("inline-block tabular-nums", className)} {...props}>
+    <span ref={ref} className={`inline-block tabular-nums ${className ?? ""}`} {...props}>
       {value}
     </span>
   )

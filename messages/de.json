@@ -3,8 +3,8 @@
     "mainNav": "Hauptnavigation",
     "footerNav": "Über uns und Rechtliches",
     "languages": { "de": { "short": "DE", "name": "Deutsch" }, "en": { "short": "EN", "name": "English" } },
-    "pauseAnimation": "App-Vorschau anhalten",
-    "playAnimation": "App-Vorschau abspielen",
+    "pauseAnimation": "Animationen anhalten",
+    "playAnimation": "Animationen abspielen",
     "compareCriterion": "Kriterium",
     "llmsTxt": "llms.txt"
   },

@@ -13,7 +13,7 @@ export function LogoMark({ className }: { className?: string }) {
     <span
       aria-hidden="true"
       className={cn(
-        "grid size-9 shrink-0 place-items-center rounded-[0.625rem] bg-accent text-xl font-black text-accent-ink",
+        "grid size-9 shrink-0 place-items-center rounded-sm bg-accent text-xl font-black text-accent-ink",
         className
       )}
     >
@@ -55,8 +55,8 @@ export function LanguageSwitch({
                 current ? "bg-ink text-paper" : "text-ink-muted hover:text-ink"
               )}
             >
-              <span aria-hidden="true">{ui.languages[l].short}</span>
-              <span className="sr-only">{ui.languages[l].name}</span>
+              <span>{ui.languages[l].short}</span>
+              <span className="sr-only"> {ui.languages[l].name}</span>
             </Link>
           </li>
         )
@@ -77,18 +77,18 @@ export function SiteNav({ t, ui, locale }: { t: Dictionary["nav"]; ui: Dictionar
         <Link
           href={`/${locale}`}
           aria-label={t.home}
-          className="flex min-w-0 items-center gap-2.5 rounded-md text-xl font-black tracking-[-0.01em]"
+          className="flex min-w-0 items-center gap-2.5 rounded-md text-xl font-black tracking-heading"
         >
           <LogoMark />
           <span className="max-[25rem]:sr-only">{site.name}</span>
         </Link>
         <nav aria-label={ui.mainNav} className="flex items-center gap-3 sm:gap-5">
-          <ul className="hidden items-center gap-6 md:flex">
+          <ul className="hidden items-center gap-6 lg:flex">
             {links.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="rounded-sm text-[0.9375rem] font-semibold text-ink-muted transition-colors duration-150 hover:text-ink"
+                  className="rounded-sm text-ui font-semibold whitespace-nowrap text-ink-muted transition-colors duration-150 hover:text-ink"
                 >
                   {link.label}
                 </a>
@@ -96,7 +96,7 @@ export function SiteNav({ t, ui, locale }: { t: Dictionary["nav"]; ui: Dictionar
             ))}
           </ul>
           <LanguageSwitch locale={locale} ui={ui} label={t.language} />
-          <a href="#join" className={cn(lipButtonClass, "h-10 px-4 text-sm")}>
+          <a href="#join" className={cn(lipButtonClass, "h-11 px-4 text-sm")}>
             {t.cta}
           </a>
         </nav>

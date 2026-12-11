@@ -44,20 +44,22 @@ export function Hero({
           </div>
 
           <BlurFade delay={0.15} className="relative flex justify-center lg:justify-end xl:pe-10">
-            <div className="relative">
-              <p
-                aria-hidden="true"
-                className="absolute -top-11 -left-24 hidden -rotate-4 font-hand text-hand text-pen xl:block"
-              >
-                {t.noteTask}
-              </p>
-              <PhoneDemo t={t.phone} label={t.phoneLabel} />
-              <p
-                aria-hidden="true"
-                className="absolute -right-20 bottom-2 hidden rotate-4 font-hand text-hand text-pen xl:block"
-              >
-                {t.noteSteps}
-              </p>
+            <div>
+              <div className="relative">
+                <p
+                  aria-hidden="true"
+                  className="absolute -top-11 -left-24 hidden -rotate-4 font-hand text-hand text-pen xl:block"
+                >
+                  {t.noteTask}
+                </p>
+                <PhoneDemo t={t.phone} label={t.phoneLabel} />
+                <p
+                  aria-hidden="true"
+                  className="absolute -right-20 -bottom-10 hidden rotate-4 font-hand text-hand text-pen xl:block"
+                >
+                  {t.noteSteps}
+                </p>
+              </div>
               <div className="mt-5 flex">
                 <HeroPauseToggle pauseLabel={ui.pauseAnimation} playLabel={ui.playAnimation} />
               </div>

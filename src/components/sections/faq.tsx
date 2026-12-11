@@ -13,15 +13,15 @@ export function Faq({ t }: { t: Dictionary["faq"] }) {
         <div className="mx-auto grid max-w-3xl gap-3">
           {t.items.map((item) => (
             <details key={item.q} className="group rounded-control border-[1.5px] border-line bg-surface">
-              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 rounded-control px-5 py-5 text-[1.0625rem] font-extrabold sm:px-6 [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 rounded-control px-5 py-5 text-lg font-extrabold sm:px-6 [&::-webkit-details-marker]:hidden">
                 <span className="text-pretty">{item.q}</span>
                 <Plus
                   aria-hidden="true"
-                  className="mt-0.5 size-6 shrink-0 text-accent transition-transform duration-200 ease-out group-open:rotate-45"
+                  className="mt-0.5 size-6 shrink-0 text-accent duration-200 ease-out group-open:rotate-45 motion-safe:transition-transform"
                   strokeWidth={2.5}
                 />
               </summary>
-              <p className="px-5 pb-5 text-pretty text-ink-muted motion-safe:group-open:animate-fade-down sm:px-6">
+              <p className="max-w-prose px-5 pb-5 text-pretty text-ink-muted motion-safe:group-open:animate-fade-down sm:px-6">
                 {item.a}
               </p>
             </details>

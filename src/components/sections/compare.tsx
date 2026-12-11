@@ -29,7 +29,7 @@ export function Compare({ t, ui }: { t: Dictionary["compare"]; ui: Dictionary["u
   // First column stays put while the others scroll sideways on narrow screens.
   const sticky = "sticky left-0 z-10 bg-surface"
   return (
-    <Section labelledBy="compare-title">
+    <Section>
       <Container>
         <SectionHeading id="compare-title" eyebrow={t.eyebrow} title={t.title} />
         <BlurFade inView>
@@ -49,7 +49,7 @@ export function Compare({ t, ui }: { t: Dictionary["compare"]; ui: Dictionary["u
                     <th
                       key={column}
                       scope="col"
-                      className={cn(cell, "text-[1.0625rem] font-black", i === 0 && "bg-accent-tint")}
+                      className={cn(cell, "text-lg font-black", i === 0 && "bg-accent-tint")}
                     >
                       {column}
                     </th>

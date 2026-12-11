@@ -3,7 +3,9 @@ import { CalendarClock, Footprints, PencilLine, Smile } from "lucide-react"
 import { BlurFade } from "@/components/ui/blur-fade"
 import type { Dictionary } from "@/i18n/dictionaries"
 
-import { Container, Section, SectionHeading } from "./primitives"
+import { cn } from "@/lib/utils"
+
+import { cardClass, cardTitleClass, Container, Section, SectionHeading } from "./primitives"
 
 // One icon per research principle, in the order of `why.items`.
 const ICONS = [PencilLine, CalendarClock, Footprints, Smile]
@@ -21,7 +23,7 @@ export function WhyItWorks({ t }: { t: Dictionary["why"] }) {
                 <BlurFade
                   inView
                   delay={(i % 2) * 0.1}
-                  className="flex h-full gap-4.5 rounded-lg border-[1.5px] border-line bg-surface p-6"
+                  className={cn(cardClass, "flex h-full gap-4.5 p-6")}
                 >
                   <span
                     aria-hidden="true"
@@ -30,7 +32,7 @@ export function WhyItWorks({ t }: { t: Dictionary["why"] }) {
                     <Icon className="size-6" strokeWidth={2.25} />
                   </span>
                   <div className="min-w-0">
-                    <h3 className="text-xl leading-tight font-black tracking-[-0.01em] text-balance">{item.title}</h3>
+                    <h3 className={cardTitleClass}>{item.title}</h3>
                     <p className="mt-1 text-pretty text-ink-muted">{item.body}</p>
                   </div>
                 </BlurFade>

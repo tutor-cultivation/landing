@@ -3,7 +3,9 @@ import { BlurFade } from "@/components/ui/blur-fade"
 import type { Locale } from "@/i18n/config"
 import type { Dictionary } from "@/i18n/dictionaries"
 
-import { Container, Section, SectionHeading } from "./primitives"
+import { cn } from "@/lib/utils"
+
+import { cardClass, Container, Section, SectionHeading } from "./primitives"
 
 /** Real parent quotes only. Renders nothing while src/content/testimonials.ts is empty. */
 export function Testimonials({ t, locale }: { t: Dictionary["testimonials"]; locale: Locale }) {
@@ -16,7 +18,7 @@ export function Testimonials({ t, locale }: { t: Dictionary["testimonials"]; loc
           {testimonials.map((item, i) => (
             <li key={`${item.author}-${i}`}>
               <BlurFade inView delay={(i % 3) * 0.1} className="h-full">
-                <figure className="h-full rounded-lg border-[1.5px] border-line bg-surface p-6">
+                <figure className={cn(cardClass, "h-full p-6")}>
                   <blockquote className="text-lg text-pretty before:content-[open-quote] after:content-[close-quote]">{item.quote[locale]}</blockquote>
                   <figcaption className="mt-4 text-sm font-bold">
                     {item.author}
