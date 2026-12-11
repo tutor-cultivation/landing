@@ -23,7 +23,7 @@ export function GET() {
 - Platform: iPhone and iPad first; Android later.
 - Languages: German (default) and English.
 - Status: in testing with a small group of families (not yet in the App Store). Waitlist open.
-- Founded by students of ETH Zurich; founder Thösam Norlha-Tsang (MSc Computer Science, ETH Zurich). Gymi Mathe is not an official service of ETH Zurich or of the Zurich education department.
+- Founded by students of ETH Zurich; founder Thösam Norlha-Tsang (MSc Computer Science, ETH Zurich) has tutored more than 20 students in math and science over eight years. Gymi Mathe is not an official service of ETH Zurich or of the Zurich education department.
 
 ## Pages
 
