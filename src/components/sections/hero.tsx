@@ -1,6 +1,7 @@
 import { WaitlistForm } from "@/components/waitlist/waitlist-form"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { Highlighter } from "@/components/ui/highlighter"
+import { Mascot } from "@/components/ui/mascot"
 import type { Dictionary } from "@/i18n/dictionaries"
 
 import { HeroMotionProvider, HeroPauseToggle, HeroRotator } from "./hero-motion"
@@ -53,6 +54,13 @@ export function Hero({
                   {t.noteTask}
                 </p>
                 <PhoneDemo t={t.phone} label={t.phoneLabel} />
+                {/* Hidden on phones: at that width it covers the demo's buttons. */}
+                <Mascot
+                  pose="waving"
+                  sizes="128px"
+                  eager
+                  className="absolute -bottom-6 -left-24 hidden h-auto w-32 sm:block"
+                />
                 <p
                   aria-hidden="true"
                   className="absolute -right-20 -bottom-10 hidden rotate-4 font-hand text-hand text-pen xl:block"
